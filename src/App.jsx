@@ -13,37 +13,31 @@ const initialApps = [
   { name: "HDMI 2", description: "HDMi2", color: "#0866bc", id: "hdmi2" },
   { name: "Prime Video", description: "Amazon Prime Video", color: "#0866bc", id: "prime" },
   { name: "Spotify", description: "Spotify", color: "#000000", id: null },
-  { name: "Games", image: "/games/P4.jpg", gameGroup: true },
-  { name: "Help", image: "/CestTriste.jpg", decorative: true },
 ];
 
-const brandedApps = ["PlayStation", "YouTube", "Netflix", "HDMI 1", "HDMI 2", "Prime Video"];
+const brandedApps = ["PlayStation", "YouTube", "Netflix", "HDMI 1", "HDMI 2", "Prime Video", "Spotify"];
 
-const adjustableGlassApps = ["YouTube", "Netflix", "HDMI 1", "HDMI 2", "Prime Video"];
+const adjustableGlassApps = ["PlayStation", "YouTube", "Netflix", "HDMI 1", "HDMI 2", "Prime Video", "Spotify"];
 
-const games = [
-  { name: "Persona 4 GOLDEN", image: "/games/P4.jpg" },
-  { name: "Fatal Frame 2", image: "/games/FatalFrame2.webp" },
-  { name: "RedSteel", image: "/games/redsteel.jpeg" },
-];
+const games = [];
 
-const appDetails = {
-  Store: ["Store", "Explore the store."],
-  addicted: ["Media Gallery", "Explore personal photos in a slideshow format."],
-  PlayStation: ["HDMI 3", "Dont forget to always buuy your games physically, or else you will not own them"],
-  YouTube: ["Videos", "Watch your favorite videos on YouTube."],
-  Netflix: ["Streaming service", "Discover movies and series on Netflix."],
-  "HDMI 1": [" HDMI 1", "Display content from the device connected to HDMI 1."],
-  "HDMI 2": ["HDMI 2", "Display content from the device connected to HDMI 2."],
-  "Prime Video": ["Streaming service", "Use the Amazon Prime Video app to watch movies and series."],
-  Spotify: ["Music Streaming", "Listen to your favorite music and podcasts.."],
-  Help: ["Help", "Do—dope sick, I'm having withdrawals, I feel uneasy Skittles got me feeling tranquil, they're so relieving"],
-};
+function SettingsIcon({ name }) {
+  const paths = {
+    image: <><rect x="3" y="3" width="18" height="18" rx="2" /><path d="m3 16 5-5 5 5 3-3 5 5" /><circle cx="16" cy="8" r="1" /></>,
+    display: <><rect x="3" y="3" width="18" height="14" rx="1" /><path d="M8 21h8m-4-4v4" /></>,
+    palette: <><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1-4 2 2 0 0 1 1-3h3a3 3 0 0 0 3-3 9 9 0 0 0-9-8Z" /><circle cx="7" cy="10" r=".6" /><circle cx="10" cy="6" r=".6" /><circle cx="15" cy="6" r=".6" /><circle cx="18" cy="10" r=".6" /></>,
+    layers: <><path d="m3 7 9-4 9 4-9 4Zm0 5 9 4 9-4M3 17l9 4 9-4" /></>,
+    sliders: <><path d="M3 6h18M3 12h18M3 18h18" /><circle cx="8" cy="6" r="2" /><circle cx="16" cy="12" r="2" /><circle cx="10" cy="18" r="2" /></>,
+    eye: <><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" /></>,
+    home: <><path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9" /></>,
+  };
+  return <svg className="settings-icon" viewBox="0 0 24 24" aria-hidden="true">{paths[name] || paths.image}</svg>;
+}
 
 function AppLogo({ name }) {
-  if (name === "PlayStation") return <img className="app-logo-image" src="/icon/FFlogo.png" alt="" />;
-  if (name === "Blood") return <img className="app-logo-image" src="/icon/bloodPlusWhite.png" alt="" />;
-  if (name === "Prime Video") return <img className="app-logo-image" src="/icon/amazon.png" alt="" />;
+  if (name === "PlayStation") return <img className="app-logo-image" src="/logo/FFlogo.png" alt="" />;
+  if (name === "Blood") return <img className="app-logo-image" src="/logo/bloodPlusWhite.png" alt="" />;
+  if (name === "Prime Video") return <img className="app-logo-image" src="/logo/amazon.png" alt="" />;
   if (name === "YouTube") {
     return (
       <>
@@ -54,21 +48,21 @@ function AppLogo({ name }) {
             </filter>
           </defs>
         </svg>
-        <span className="youtube-wordmark" role="img" aria-label="YouTube" />
+        <span className="youtube-wordmark" role="img" aria-label="YouTube" /><img className="app-logo-image youtube-original-wordmark" src="/logo/YTBlogo.svg" alt="" />
       </>
     );
   }
 
   if (name === "Netflix") {
-    return <img className="app-logo-image netflix-title-logo" src="/icon/Netflix.png" alt="" />;
+    return <img className="app-logo-image netflix-title-logo" src="/logo/Netflix.png" alt="" />;
   }
 
   if (name === "Spotify") {
-    return <><img className="app-logo-image spotify-red-logo" src="/icon/SpotifyLogoRed.webp" alt="" /><img className="spotify-bottom-logo" src="/icon/spotify.svg" alt="" /></>;
+    return <img className="app-logo-image spotify-white-logo" src="/logo/spotify.svg" alt="" />;
   }
 
   if (name.startsWith("HDMI")) {
-    return <img className="app-logo-image hdmi-logo hdmi-one-logo" src="/icon/HDMI.svg" alt="" />;
+    return <img className="app-logo-image hdmi-logo hdmi-one-logo" src="/logo/HDMI.svg" alt="" />;
   }
 
   return null;
@@ -85,10 +79,16 @@ function BrandedAppArtwork({ name }) {
             <path d="m47 5 14 24H33zM5 37l23 23M28 37 5 60" />
             <circle cx="47" cy="48" r="13" />
           </svg>
-        ) : name === "Netflix" || name === "Prime Video" || name === "Blood" ? (
+        ) : name === "Netflix" ? (
+          <img className="service-category-logo" src="/logo/Netflix.png" alt="" />
+        ) : name === "Prime Video" ? (
+          <img className="service-category-logo" src="/logo/prime.svg" alt="" />
+        ) : name === "Blood" ? (
           <img className="service-category-logo pentagram-category-logo" src="/icon/pentagram.png" alt="" />
+        ) : name === "Spotify" ? (
+          <img className="service-category-logo" src="/logo/spotify.png" alt="" />
         ) : name === "YouTube" ? (
-          <img className="service-category-logo youtube-category-logo" src="/icon/ytbLogo.png" alt="" />
+          <img className="service-category-logo" src="/logo/ytb.svg" alt="" />
         ) : (
         <svg viewBox="0 0 64 64" aria-hidden="true">
           {isInput ? (
@@ -120,7 +120,7 @@ function BrandedAppArtwork({ name }) {
         </svg>
         )}
       </span>
-      <span className="branded-divider"><span>{name === "PlayStation" ? "PLAY" : isInput ? "EXTERNAL INPUT" : "ENTERTAINMENT"}</span></span>
+      <span className="branded-divider"><span>{name === "PlayStation" ? "PLAY" : isInput ? "EXTERNAL INPUT" : name === "Spotify" ? "MUSIC" : "ENTERTAINMENT"}</span></span>
       <span className={`branded-service ${isInput ? "branded-input" : ""}`}>
         <AppLogo name={name} />
       </span>
@@ -128,42 +128,109 @@ function BrandedAppArtwork({ name }) {
   );
 }
 
-const personalPhotos = ["/icon/BLOOD-plus.PNG"];
+const personalPhotos = ["/logo/BLOOD-plus.PNG"];
 
-const wallpapers = ["/PS5background.JPG", "/frutigeraero8.jpg", "/wallpaper/PS3.jpeg", "/wallpaper/frutigeraero3.jpg"];
+const wallpapers = ["/wallpaper/PS5background.JPG", "/wallpaper/black.svg", "/wallpaper/frutigeraero8.jpg", "/wallpaper/PS3.jpeg", "/wallpaper/frutigeraero3.jpg"];
 
-function testVidaaAPI() {
+function getVidaaAPIResult() {
   const result = {
     omi_platform: typeof window.omi_platform,
     opera_omi: typeof window.opera_omi,
     Hisense_GetCountryCode: typeof window.Hisense_GetCountryCode,
   };
 
-  alert(JSON.stringify(result, null, 2));
+  return JSON.stringify(result, null, 2);
+}
+
+const terminalMessages = [
+  "system is suffering", "heartbeat: OK", "System alive. Unfortunately.",
+  "Warning, disk space almost full", "Blood curently moving in veins",
+  "New connection from MX64+8XM, Zoige, Ngawa Tibetan and Qiang Autonomous Prefecture, Sichuan, Chine, 624500",
+  "subject skin is strarting to burn", "a user just died from OD", "ERROR: organs missing",
+  "subject barely alive", "injecting 140mg of XXXXXX", "Thinking about a irreversible action...",
+  "pain level to high, system shutting down soon",
+];
+
+function TerminalMessages() {
+  const [lines, setLines] = useState([]);
+  const terminalRef = useRef(null);
+  useEffect(() => {
+    const addLine = () => {
+      const time = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+      const message = terminalMessages[Math.floor(Math.random() * terminalMessages.length)];
+      setLines(previous => [...previous, { time, message }].slice(-20));
+    };
+    addLine();
+    const timer = setInterval(addLine, 2500);
+    return () => clearInterval(timer);
+  }, []);
+  useEffect(() => {
+    if (terminalRef.current) terminalRef.current.scrollTop = terminalRef.current.scrollHeight;
+  }, [lines]);
+  return <div ref={terminalRef} className="personal-info-terminal" role="log" aria-label="System messages">{lines.map((line, index) => <div key={index}><span className="terminal-time">[{line.time}]</span> {line.message}</div>)}</div>;
+}
+
+function DashboardQr() {
+  const [showUrl, setShowUrl] = useState(false);
+  useEffect(() => {
+    const timer = setInterval(() => setShowUrl(value => !value), 5000);
+    return () => clearInterval(timer);
+  }, []);
+  return <div className="personal-info-qr"><img src="/icon/QR.png" alt="QR code pour modifier le dashboard" />{showUrl ? <small>or enter this URL <span>http://10.0.0.142:3001/control</span></small> : <span>Scan it to modify the Dashboard</span>}</div>;
 }
 
 export default function App() {
-  const [showFooter, setShowFooter] = useState(false);
-
+  const [screenInfo, setScreenInfo] = useState({ message: "", photo: "" });
   useEffect(() => {
-    let timer;
-    function resetInactivity() {
-      clearTimeout(timer);
-      setShowFooter(false);
-      timer = setTimeout(() => setShowFooter(true), 5000);
-    }
-    const events = ["pointermove", "pointerdown", "keydown", "wheel", "touchstart", "touchmove"];
-    // Capture activity even when the intro or gallery consumes the event.
-    events.forEach(name => window.addEventListener(name, resetInactivity, { capture: true, passive: true }));
-    timer = setTimeout(() => setShowFooter(true), 5000);
-    return () => {
-      clearTimeout(timer);
-      events.forEach(name => window.removeEventListener(name, resetInactivity, true));
+    let active = true;
+    const refresh = async () => {
+      try {
+        const response = await fetch("/api/screen-info", { cache: "no-store" });
+        if (response.ok) { const info = await response.json(); if (active) setScreenInfo(info); }
+      } catch { /* Keep the last received information while the server is unavailable. */ }
     };
+    refresh();
+    const timer = setInterval(refresh, 3000);
+    return () => { active = false; clearInterval(timer); };
   }, []);
-
   const [introActive, setIntroActive] = useState(true);
   const [introStage, setIntroStage] = useState("ja");
+  const [standby, setStandby] = useState(false);
+  const standbyRef = useRef(false);
+  useEffect(() => {
+    if (introActive) return;
+    let timer;
+    let suppressClick = false;
+    const schedule = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => { standbyRef.current = true; setStandby(true); }, 20000);
+    };
+    const activity = event => {
+      if (standbyRef.current) {
+        standbyRef.current = false;
+        setStandby(false);
+        if (event.type === "pointerdown" || event.type === "touchstart") suppressClick = true;
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+      schedule();
+    };
+    const preventWakeClick = event => {
+      if (!suppressClick) return;
+      suppressClick = false;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    };
+    const events = ["keydown", "pointerdown", "pointermove", "touchstart", "wheel"];
+    events.forEach(type => window.addEventListener(type, activity, { capture: true, passive: false }));
+    window.addEventListener("click", preventWakeClick, true);
+    schedule();
+    return () => {
+      clearTimeout(timer);
+      events.forEach(type => window.removeEventListener(type, activity, true));
+      window.removeEventListener("click", preventWakeClick, true);
+    };
+  }, [introActive]);
   const introAudioRef = useRef(null);
   const introSkipRef = useRef(null);
 
@@ -201,18 +268,13 @@ export default function App() {
     if (introActive) introSkipRef.current?.focus({ preventScroll: true });
   }, [introActive]);
 
-  function replayIntro() {
-    setIntroStage("ja");
-    // Start within the click/Enter gesture so replay also works with autoplay blocked.
-    const audio = introAudioRef.current;
-    if (audio) {
-      audio.currentTime = 0;
-      audio.play().catch(() => {});
-    }
-    setIntroActive(true);
-  }
-
   const [apiResult, setApiResult] = useState("");
+  const apiTimerRef = useRef(null);
+
+  function testVidaaAPI() {
+    clearTimeout(apiTimerRef.current);
+    setApiResult(getVidaaAPIResult());
+  }
 
   useEffect(() => {
     try {
@@ -226,11 +288,12 @@ export default function App() {
     } catch (error) {
       setApiResult(String(error));
     }
-    const timer = setTimeout(() => setApiResult(""), 5000);
-    return () => clearTimeout(timer);
+    apiTimerRef.current = setTimeout(() => setApiResult(""), 5000);
+    return () => clearTimeout(apiTimerRef.current);
   }, []);
 
   const [page, setPage] = useState("home");
+  const [settingsTab, setSettingsTab] = useState("background");
   const [selectionEffect, setSelectionEffect] = useState(() => {
     try {
       const saved = localStorage.getItem("vidaa-selection-effect");
@@ -240,6 +303,22 @@ export default function App() {
   useEffect(() => {
     try { localStorage.setItem("vidaa-selection-effect", selectionEffect); } catch { /* Storage may be unavailable on TV. */ }
   }, [selectionEffect]);
+  const [cardLayout, setCardLayout] = useState(() => {
+    try { return localStorage.getItem("vidaa-card-layout") === "mini" ? "mini" : "dual"; } catch { return "dual"; }
+  });
+  const [logoColor, setLogoColor] = useState(() => {
+    try { return localStorage.getItem("vidaa-logo-color") === "original" ? "original" : "white"; } catch { return "white"; }
+  });
+  const [miniLogoColor, setMiniLogoColor] = useState(() => {
+    try { return localStorage.getItem("vidaa-mini-logo-color") === "white" ? "white" : "original"; } catch { return "original"; }
+  });
+  useEffect(() => {
+    try {
+      localStorage.setItem("vidaa-card-layout", cardLayout);
+      localStorage.setItem("vidaa-logo-color", logoColor);
+      localStorage.setItem("vidaa-mini-logo-color", miniLogoColor);
+    } catch { /* Storage may be unavailable on TV. */ }
+  }, [cardLayout, logoColor, miniLogoColor]);
   const [transparentCards, setTransparentCards] = useState(() => {
     try { return localStorage.getItem("vidaa-transparent-cards") === "true"; } catch { return false; }
   });
@@ -301,7 +380,15 @@ export default function App() {
   const [galleryOpen, setGalleryOpen] = useState(false);
   const [photoIndex, setPhotoIndex] = useState(0);
   const [selected, setSelected] = useState(() => initialApps.findIndex(app => app.name === "addicted"));
-  const [wallpaperIndex, setWallpaperIndex] = useState(0);
+  const [wallpaperIndex, setWallpaperIndex] = useState(() => {
+    try {
+      const saved = wallpapers.indexOf(localStorage.getItem("vidaa-wallpaper"));
+      return saved < 0 ? 0 : saved;
+    } catch { return 0; }
+  });
+  useEffect(() => {
+    try { localStorage.setItem("vidaa-wallpaper", wallpapers[wallpaperIndex]); } catch { /* Storage may be unavailable on TV. */ }
+  }, [wallpaperIndex]);
   const [clock, setClock] = useState("");
   const buttonsRef = useRef([]);
   const lastNavigationRef = useRef(0);
@@ -421,6 +508,7 @@ export default function App() {
     }
     function rememberFocus(event) {
       lastFocusRef.current = event.target;
+      root.dataset.headerFocus = String(Boolean(event.target.closest(".main-sections")));
       if (!event.target.closest(".folder-app-row")) setFolderExpanded(false);
     }
     window.addEventListener("keydown", handleKey);
@@ -444,7 +532,7 @@ export default function App() {
       if (targets.includes(document.activeElement)) return;
       const remembered = targets.includes(lastFocusRef.current) ? lastFocusRef.current : null;
       const fallback = page === "settings"
-        ? root.querySelector('.settings-page input:checked, .settings-page input')
+        ? root.querySelector('.neon-sidebar button[aria-current="page"]')
         : buttonsRef.current[selected];
       if (remoteModeRef.current) {
         root.dataset.remote = "true";
@@ -452,7 +540,7 @@ export default function App() {
       }
     });
     return () => cancelAnimationFrame(frame);
-  }, [page, galleryOpen, selected, introActive]);
+  }, [page, settingsTab, galleryOpen, selected, introActive]);
 
   useLayoutEffect(() => {
     const row = rowRef.current;
@@ -468,11 +556,6 @@ export default function App() {
     if (app.gameGroup) {
       setFolderExpanded(true);
       focusElement(gameButtonsRef.current[selectedGame]);
-      return;
-    }
-    if (app.name === "addicted") {
-      setFolderExpanded(true);
-      focusElement(photoButtonsRef.current[0]);
       return;
     }
 
@@ -499,7 +582,7 @@ export default function App() {
 
   return (
     <>
-    <main inert={introActive || galleryOpen ? true : undefined} aria-hidden={introActive || galleryOpen ? true : undefined} ref={launcherRef} className={`launcher selection-${selectionEffect} ${galleryOpen ? "gallery-open" : ""} ${folderExpanded && (apps[selected].name === "addicted" || apps[selected].gameGroup) && page === "home" ? "folder-expanded" : ""}`} style={{ "--wallpaper": `url("${wallpapers[wallpaperIndex]}")`, "--card-radius": `${cardRadius}px` }}>
+    <main inert={introActive || galleryOpen ? true : undefined} aria-hidden={introActive || galleryOpen ? true : undefined} ref={launcherRef} data-card-layout={cardLayout} data-logo-color={logoColor} data-mini-logo-color={miniLogoColor} data-settings-wallpaper={wallpapers[wallpaperIndex]} className={`launcher ${page === "settings" ? "settings-mode" : ""} ${standby ? "standby-mode" : ""} ${wallpapers[wallpaperIndex] === "/wallpaper/PS5background.JPG" ? "ps5-soft-background" : ""} selection-${selectionEffect} ${galleryOpen ? "gallery-open" : ""} ${folderExpanded && (apps[selected].name === "addicted" || apps[selected].gameGroup) && page === "home" ? "folder-expanded" : ""}`} style={{ "--wallpaper": `url("${wallpapers[wallpaperIndex]}")`, "--card-radius": `${cardRadius}px` }}>
       <div className="background-shade" />
 
 
@@ -507,19 +590,19 @@ export default function App() {
       <header className="topbar">
         <div className="app-description brand">
           {page === "settings"
-            ? <span id="settings-title">Settings</span>
-            : <img className="brand-blood" src={["/wallpaper/frutigeraero3.jpg", "/frutigeraero8.jpg"].includes(wallpapers[wallpaperIndex]) ? "/icon/BLOOD-plus.PNG" : "/icon/bloodPlusWhite.png"} alt="Blood Plus" />}
+            ? <span id="settings-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 3-.6 2.2-1.3.8-2.2-.6-2.5 4.2 1.6 1.6v1.6l-1.6 1.6L5.4 19l2.2-.6 1.3.8.6 2.2h5l.6-2.2 1.3-.8 2.2.6 2.5-4.2-1.6-1.6v-1.6l1.6-1.6-2.5-4.2-2.2.6-1.3-.8L14.5 3z" /><circle cx="12" cy="12" r="3.5" /></svg>Settings</span>
+            : <img className="brand-blood" src={["/wallpaper/frutigeraero3.jpg", "/wallpaper/frutigeraero8.jpg"].includes(wallpapers[wallpaperIndex]) ? "/logo/BLOOD-plus.PNG" : "/logo/bloodPlusWhite.png"} alt="Blood Plus" />}
         </div>
         <div className="topbar-right">
           <nav className="main-sections" aria-label="Outils du launcher">
             <button type="button" onClick={testVidaaAPI} aria-label="Test VIDAA API" title="Test VIDAA API">
-              <span className="test-api-symbol" aria-hidden="true">⛧</span>
+              <img className="test-api-symbol" src="/icon/cd.png" alt="" />
             </button>
             <button type="button" onClick={() => setPage(page === "settings" ? "home" : "settings")} aria-label={page === "settings" ? "Home" : "Settings"} title={page === "settings" ? "Home" : "Settings"}>
               {page === "settings" ? (
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v12h5v-7h4v7h5V9" /></svg>
               ) : (
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 3-.6 2.2-1.3.8-2.2-.6-2.5 4.2 1.6 1.6v1.6l-1.6 1.6L5.4 19l2.2-.6 1.3.8.6 2.2h5l.6-2.2 1.3-.8 2.2.6 2.5-4.2-1.6-1.6v-1.6l1.6-1.6-2.5-4.2-2.2.6-1.3-.8L14.5 3z" /><circle cx="12" cy="12" r="3.5" /></svg>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 3-.6 2.2-1.3.8-2.2-.6-2.5 4.2 1.6 1.6v1.6l-1.6 1.6L5.4 19l2.2-.6 1.3.8.6 2.2h5l.6-2.2 1.3-.8 2.2.6 2.5-4.2-1.6-1.6v-1.6l1.6-1.6-2.5-4.2-2.2.6-1.3-.8L14.5 3z" /><circle cx="12" cy="12" r="3.5" /></svg>
               )}
             </button>
             <button type="button" onClick={() => setWallpaperIndex(value => (value + 1) % wallpapers.length)} aria-label="Change theme" title="Change theme">
@@ -547,8 +630,8 @@ export default function App() {
               onFocus={() => setSelected(index)}
               onClick={() => launch(app)}
               aria-label={app.name}
-              aria-expanded={app.name === "addicted" || app.gameGroup ? folderExpanded : undefined}
-              aria-controls={selected === index ? (app.gameGroup ? "game-library" : app.name === "addicted" ? "photo-gallery" : undefined) : undefined}
+              aria-expanded={app.gameGroup ? folderExpanded : undefined}
+              aria-controls={selected === index && app.gameGroup ? "game-library" : undefined}
             >
               <span
                 className="app-tile"
@@ -556,7 +639,7 @@ export default function App() {
                 <span className="app-artwork" style={{ background: app.color || "#111" }}>
                 {app.name === "Store" ? (
                   <span className="store-artwork">
-                    <img className="store-icon" src="/icon/PSstore.png" alt="" />
+                    <img className="store-icon" src="/mini-logo/PSstore.png" alt="" />
                     <span className="store-label">Store</span>
                   </span>
                 ) : app.gameGroup ? (
@@ -575,7 +658,7 @@ export default function App() {
                 )}
                 {app.name === "Help" && <img className="help-blood-frame" src="/wallpaper/bloodFrame.png" alt="" />}
                 </span>
-                {selected === index && !app.gameGroup && <span className="app-start">{app.name === "Help" ? "@yanis26x" : "Start"}<img className="app-start-disc" src={app.name === "Help" ? "/icon/playstation3.png" : "/icon/cd.png"} alt="" /></span>}
+                {selected === index && !app.gameGroup && <span className="app-start">{app.name === "Help" ? "@yanis26x" : "Start"}<img className="app-start-disc" src={app.name === "Help" ? "/mini-logo/playstation3.png" : "/icon/cd.png"} alt="" /></span>}
                 {selected === index && app.gameGroup && <span className="app-start game-group-open" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7" /></svg></span>}
               </span>
 
@@ -584,7 +667,7 @@ export default function App() {
         </div>
         <div className="selected-app-title" aria-live="polite">
             <div className="app-heading">
-              <h1>{apps[selected].name === "Help" ? <img className="app-heading-logo blood-title-logo" src="/icon/BLOOD-plus.PNG" alt="BLOOD-plus" /> : apps[selected].name === "Netflix" ? <img className="app-heading-logo netflix-title-logo" src="/icon/Netflix.png" alt="Netflix" /> : apps[selected].name}</h1>
+              <h1>{apps[selected].name === "Help" ? <img className="app-heading-logo blood-title-logo" src="/logo/BLOOD-plus.PNG" alt="BLOOD-plus" /> : apps[selected].name}</h1>
             </div>
         </div>
         <div className={`selected-app-details ${apps[selected].name === "addicted" ? "photo-gallery-details" : ""}`}>
@@ -616,146 +699,101 @@ export default function App() {
               ))}
             </div>
           ) : apps[selected].name === "addicted" ? (
-            <div id="photo-gallery" className="folder-app-row photo-gallery-row" role="group" aria-label="Galerie photos">
-              {personalPhotos.map((src, index) => (
-                <button
-                  key={src}
-                  type="button"
-                  ref={element => { photoButtonsRef.current[index] = element; }}
-                  className="photo-thumbnail"
-                  onFocus={() => setFolderExpanded(true)}
-                  onMouseMove={event => {
-                    if (document.activeElement !== event.currentTarget) event.currentTarget.focus({ preventScroll: true });
-                  }}
-                  onClick={() => { setPhotoIndex(index); setGalleryOpen(true); }}
-                  aria-label={`Ouvrir la photo ${index + 1} en plein écran`}
-                  aria-haspopup="dialog"
-                >
-                  <img src={src} alt={`Photo ${index + 1}`} />
-                </button>
-              ))}
-            </div>
-          ) : (
-            <div aria-live="polite">
-              <p className="app-summary">{appDetails[apps[selected].name][1]}</p>
-            </div>
-          )}
+            null
+          ) : null}
         </div>
       </section>
 
       {page === "settings" && (
-        <section className="settings-page" aria-labelledby="settings-title">
-          <div className="settings-layout">
-            <div className="settings-controls">
-              <fieldset className="settings-option">
-                <legend id="option-radius">Card corners</legend>
-                <div className="radius-options">
-                  {[[0, "Square"], [12, "Rounded"]].map(([radius, label]) => (
-                    <label key={radius}>
-                      <input type="radio" name="card-radius" value={radius} checked={cardRadius === radius} onChange={() => setCardRadius(radius)} />
-                      {label}
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-              <fieldset className="settings-option">
-                <legend id="option-effect">Selection style</legend>
-                <div className="radius-options">
+        <section className="neon-settings" aria-labelledby="settings-title">
+          <nav className="neon-sidebar" aria-label="Settings sections">
+            {[["background", "Background", "image"]].map(([tab, label, icon]) => (
+              <button key={tab} type="button" aria-current={settingsTab === tab ? "page" : undefined} onClick={() => setSettingsTab(tab)}><SettingsIcon name={icon} /><span>{label}</span></button>
+            ))}
+            <button type="button" className="neon-home" onClick={() => setPage("home")}><SettingsIcon name="home" /><span>Home</span></button>
+          </nav>
+          <div className={`neon-workspace tab-${settingsTab}`}>
+            <header className="neon-heading">
+              <SettingsIcon name={settingsTab === "display" ? "display" : "image"} />
+              <div><h1>{settingsTab === "appearance" ? "Appearance" : settingsTab === "display" ? "Display" : "Background"}</h1><p>{settingsTab === "appearance" ? "Customize the look and feel of your launcher." : settingsTab === "display" ? "Make your home screen your own." : "Choose the backdrop for your launcher."}</p></div>
+            </header>
+            {settingsTab === "appearance" && <div className="neon-appearance-grid">
+              <section className="neon-panel theme-panel" aria-label="Selection style">
+                <h2><SettingsIcon name="palette" />Theme Color</h2>
+                <div className="neon-color-options">
                   {[["none", "None"], ["outline", "Outline"], ["glow", "Blue glow"], ["neon", "Neon blue"], ["neon-pink", "Neon pink"]].map(([effect, label]) => (
-                    <label key={effect}>
-                      <input type="radio" name="selection-effect" value={effect} checked={selectionEffect === effect} onChange={() => setSelectionEffect(effect)} />
-                      {label}
-                    </label>
+                    <button key={effect} type="button" className={`neon-swatch swatch-${effect}`} aria-label={label} aria-pressed={selectionEffect === effect} onClick={() => setSelectionEffect(effect)}>{effect === "none" ? "None" : selectionEffect === effect ? <span aria-hidden="true">✓</span> : null}</button>
                   ))}
                 </div>
-              </fieldset>
-              <fieldset className="settings-option">
-                <legend id="option-transparency">Transparency</legend>
-                <label className="settings-toggle">
-                  <input type="checkbox" checked={transparentCards} onChange={event => setTransparentCards(event.target.checked)} />
-                  Transparent, blurred cards
-                </label>
-              </fieldset>
-              <fieldset className="settings-option">
-                <legend id="option-wallpaper">Wallpaper</legend>
-                <button type="button" className="settings-wallpaper" onClick={() => setWallpaperIndex(value => (value + 1) % wallpapers.length)}>
-                  <span className="settings-wallpaper-thumb" style={{ backgroundImage: `url("${wallpapers[wallpaperIndex]}")` }} aria-hidden="true" />
-                  <span>Change wallpaper <small>{wallpaperIndex + 1} / {wallpapers.length}</small></span>
-                  <span aria-hidden="true">→</span>
-                </button>
-              </fieldset>
-              <fieldset className="settings-option glass-customization">
-                <legend>Transparency &amp; blur · All apps</legend>
-                <div className="glass-slider-row">
-                  <label htmlFor="app-transparency">Transparency</label>
-                  <input id="app-transparency" type="range" min="0" max="100" step="5" value={sharedGlass.transparency} onChange={event => updateGlassSetting("transparency", Number(event.target.value))} onKeyDown={event => handleGlassSliderKey(event, "transparency")} />
-                  <output htmlFor="app-transparency">{sharedGlass.transparency}%</output>
+              </section>
+              <section className="neon-panel style-panel">
+                <div className="neon-panel-heading"><h2><SettingsIcon name="layers" />Card Style</h2><div className="neon-corners" role="group" aria-label="Card corners">{[[0, "Square"], [12, "Rounded"]].map(([radius, label]) => <button key={radius} type="button" aria-label={label} aria-pressed={cardRadius === radius} onClick={() => setCardRadius(radius)}><span style={{ borderRadius: radius ? 5 : 0 }} /></button>)}</div></div>
+                <div className="card-logo-controls">
+                  <div role="group" aria-label="Logo layout"><span>Layout</span>{[["dual", "2 logos"], ["mini", "Mini logo"]].map(([value, label]) => <button key={value} type="button" aria-pressed={cardLayout === value} onClick={() => setCardLayout(value)}>{label}</button>)}</div>
+                  <div role="group" aria-label="Logo color"><span>Logo</span>{[["white", "White"], ["original", "Original"]].map(([value, label]) => <button key={value} type="button" aria-pressed={logoColor === value} onClick={() => setLogoColor(value)}>{label}</button>)}</div>
+                  <div role="group" aria-label="Mini logo color"><span>Mini logo</span>{[["white", "White"], ["original", "Original"]].map(([value, label]) => <button key={value} type="button" aria-pressed={miniLogoColor === value} onClick={() => setMiniLogoColor(value)}>{label}</button>)}</div>
                 </div>
-                <div className="glass-slider-row">
-                  <label htmlFor="app-blur">Blur</label>
-                  <input id="app-blur" type="range" min="0" max="40" step="1" value={sharedGlass.blur} onChange={event => updateGlassSetting("blur", Number(event.target.value))} onKeyDown={event => handleGlassSliderKey(event, "blur")} />
-                  <output htmlFor="app-blur">{sharedGlass.blur} px</output>
+                <div className="neon-style-options">
+                  <button type="button" aria-pressed={!transparentCards} onClick={() => setTransparentCards(false)}><span className="neon-style-sample style-default">{!transparentCards && <span className="neon-check" aria-hidden="true">✓</span>}</span><span>Default</span></button>
                 </div>
-              </fieldset>
-              <div className="settings-bottom-actions">
-                <button type="button" className="settings-back" onClick={replayIntro}>Replay intro</button>
-              </div>
-            </div>
-            <aside className="settings-preview-panel" aria-label="Spotify and Blood card previews">
-              <div className="settings-preview-cards">
-                {["Spotify", "Blood"].map(name => (
-                  <figure key={name} className="settings-preview-item" aria-label={name} style={name === "Blood" ? glassStyle("YouTube") : undefined}>
-                    <div className={`app selected ${name === "Blood" ? "branded-card" : "spotify-card"} ${transparentCards ? "glass-card" : ""}`}>
-                      <div className="app-tile">
-                        <span className="app-artwork" style={{ background: "#000" }}>
-                          {name === "Blood" ? <BrandedAppArtwork name="Blood" /> : <span className="app-logo large-logo"><AppLogo name="Spotify" /></span>}
-                        </span>
-                        <span className="app-start">Start<img className="app-start-disc" src="/icon/cd.png" alt="" /></span>
-                      </div>
-                    </div>
-                  </figure>
-                ))}
-              </div>
-            </aside>
+              </section>
+              <aside className="neon-panel neon-preview" aria-label="YouTube card preview">
+                <div className="neon-preview-stage" style={glassStyle("YouTube")}>
+                  <div className={`app selected branded-card ${transparentCards ? "glass-card" : ""}`}><div className="app-tile"><span className="app-artwork"><BrandedAppArtwork name="YouTube" /></span><span className="app-start">Start<img className="app-start-disc" src="/icon/cd.png" alt="" /></span></div></div>
+                </div>
+              </aside>
+              <section className="neon-panel neon-background">
+                <h2><SettingsIcon name="image" />Background</h2>
+                <div className="neon-wallpapers">{wallpapers.map((wallpaper, index) => <button key={wallpaper} type="button" aria-label={wallpaper.endsWith("black.svg") ? "Black theme" : `Wallpaper ${index + 1}`} aria-pressed={wallpaperIndex === index} onClick={() => setWallpaperIndex(index)} style={{ backgroundImage: `url("${wallpaper}")` }}>{wallpaperIndex === index && <span className="neon-check" aria-hidden="true">✓</span>}</button>)}</div>
+              </section>
+              <section className="neon-panel neon-adjustments">
+                <h2><SettingsIcon name="sliders" />Adjustments</h2>
+                <div className="neon-slider-row"><label htmlFor="app-transparency">Transparency</label><input id="app-transparency" type="range" min="0" max="100" step="5" value={sharedGlass.transparency} style={{ "--range-fill": `${sharedGlass.transparency}%` }} onChange={event => updateGlassSetting("transparency", Number(event.target.value))} onKeyDown={event => handleGlassSliderKey(event, "transparency")} /><output htmlFor="app-transparency">{sharedGlass.transparency}%</output></div>
+                <div className="neon-slider-row"><label htmlFor="app-blur">Blur</label><input id="app-blur" type="range" min="0" max="40" value={sharedGlass.blur} style={{ "--range-fill": `${sharedGlass.blur / 40 * 100}%` }} onChange={event => updateGlassSetting("blur", Number(event.target.value))} onKeyDown={event => handleGlassSliderKey(event, "blur")} /><output htmlFor="app-blur">{sharedGlass.blur} px</output></div>
+              </section>
+            </div>}
+            {settingsTab === "display" && <div className="neon-display-grid">
+              <section className="neon-panel neon-screen-panel"><h2><SettingsIcon name="eye" />Screen Preview</h2><div className="screen-preview" role="img" aria-label="Screen preview" style={{ backgroundImage: `url("${wallpapers[wallpaperIndex]}")` }}><div className="screen-preview-apps" aria-hidden="true"><span /><span /><span /><span /></div></div></section>
+              <section className="neon-panel neon-display-options"><h2><SettingsIcon name="display" />Screen identity</h2><button type="button" className="neon-change-wallpaper" onClick={() => setWallpaperIndex(value => (value + 1) % wallpapers.length)}><SettingsIcon name="image" /><span>Wallpaper</span><span>{wallpaperIndex + 1} / {wallpapers.length} →</span></button></section>
+            </div>}
+            {settingsTab === "background" && <section className="neon-panel neon-wallpaper-gallery" aria-label="Wallpapers">{wallpapers.map((wallpaper, index) => <button key={wallpaper} type="button" aria-label={wallpaper.endsWith("black.svg") ? "Black theme" : `Wallpaper ${index + 1}`} aria-pressed={wallpaperIndex === index} onClick={() => setWallpaperIndex(index)} style={{ backgroundImage: `url("${wallpaper}")` }}>{wallpaperIndex === index && <span className="neon-check" aria-hidden="true">✓</span>}</button>)}</section>}
           </div>
         </section>
       )}
 
 
-      <footer className={`bottom-bar inactivity-footer ${showFooter ? "is-visible" : ""}`} aria-hidden={!showFooter}>
-        <strong className="copyright">© 2026 yanis26x · all rights reserved</strong>
-        <div className="navigation-hints">
-          <span className="navigation-hint"><img className="select-icon" src="/icon/X.svg" alt="" />Select</span>
-          <span className="navigation-hint"><img className="select-icon" src="/icon/circle.svg" alt="" />Return</span>
-        </div>
-      </footer>
+      {(standby || (page === "home" && !galleryOpen && !folderExpanded)) && (
+        <aside className="personal-info" aria-label="Informations personnelles">
+          {screenInfo.mode === "photos" && !standby ? (
+            <div className="personal-info-gallery" aria-label="Photos personnelles">
+              {Array.from({ length: 3 }, (_, index) => <img key={index} src={screenInfo.photos?.[index] || "/games/confetti.jpg"} alt={`Photo ${index + 1}`} />)}
+            </div>
+          ) : (<>
+          <div className="personal-info-photo"><img src={(standby && screenInfo.mode === "photos" ? screenInfo.photos?.[0] : screenInfo.photo) || "/games/confetti.jpg"} alt="Photo personnelle" /></div>
+          <div className="personal-info-content">
+            <strong className={standby ? "standby-title" : undefined}>{standby ? <>© 2026 <b>yanis26x</b> · All rights reserved.</> : "Custom Dashboard"}</strong>
+            {(standby || !screenInfo.message.trim()) && <div className={`personal-info-status ${!standby ? "personal-info-empty-status" : ""}`}><span aria-hidden="true" />{standby ? "click on any button to start" : "No message set, showing terminal instead"}</div>}
+            {screenInfo.message.trim() ? <p>{screenInfo.message}</p> : <TerminalMessages />}
+          </div>
+          </>)}
+          {standby ? <div className="personal-info-clock">{clock}</div> : <DashboardQr />}
+        </aside>
+      )}
+
       {apiResult && (
-        <pre
-          style={{
-            position: "fixed",
-            top: 20,
-            left: 20,
-            right: 20,
-            zIndex: 99999,
-            padding: 24,
-            background: "#101827",
-            color: "#fff",
-            fontSize: 20,
-            whiteSpace: "pre-wrap",
-            overflowWrap: "anywhere",
-          }}
-        >
-          {apiResult}
-        </pre>
+        <aside className="api-result-panel" aria-label="Diagnostic API VIDAA" aria-live="polite">
+          <button type="button" className="api-result-close" onClick={() => setApiResult("")} aria-label="Fermer le diagnostic API">×</button>
+          <pre>{apiResult}</pre>
+        </aside>
       )}
     </main>
-    {galleryOpen && (
+    {galleryOpen && !standby && (
       <div className="photo-viewer" role="dialog" aria-modal="true" aria-label={`Photo ${photoIndex + 1} sur ${personalPhotos.length}`}>
         <img src={personalPhotos[photoIndex]} alt={`Photo ${photoIndex + 1}`} />
         <button ref={photoCloseRef} type="button" className="photo-viewer-close" onClick={() => setGalleryOpen(false)} aria-label="Fermer la photo">×</button>
       </div>
     )}
-    <audio ref={introAudioRef} src="/SFX/evil_laugh4.mp3" preload="auto" />
+    <audio ref={introAudioRef} src="/SFX/startup.mp3" preload="auto" />
     {introActive && (
       <section className="startup-warning" role="alert" aria-labelledby="intro-warning-title">
         {introStage !== "ja" && (
@@ -789,7 +827,7 @@ export default function App() {
           ) : (
             <>
               <div className="english-warning-content">
-                <h1 id="intro-warning-title" className="gc-warning-title"><span>WARNING</span><img className="warning-blood-logo" src="/icon/bloodPlusWhite.png" alt="Blood Plus" /></h1>
+                <h1 id="intro-warning-title" className="gc-warning-title"><span>WARNING</span><img className="warning-blood-logo" src="/logo/bloodPlusWhite.png" alt="Blood Plus" /></h1>
                 <div className="gc-warning-body">
                   <p className="firmware-device-note">Developed using a <strong>Hisense 50A6KV.</strong> Compatibility with other devices and firmware versions has not been verified.</p>
                   <div className="firmware-danger">

@@ -59,7 +59,6 @@ export function findSpatialTarget(current, targets, direction) {
 
 export function alignAppRow(row, tile) {
   const inset = parseFloat(window.getComputedStyle(row).paddingLeft) || 0;
-  // Leave enough trailing space to anchor even the very last application.
   row.style.paddingRight = `${Math.max(inset, row.clientWidth - inset - tile.offsetWidth)}px`;
   const left = row.scrollLeft + tile.getBoundingClientRect().left - row.getBoundingClientRect().left - inset;
   const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;

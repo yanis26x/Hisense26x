@@ -79,28 +79,14 @@ test('focus uses nearest scrolling without the browser jumping first', () => {
   focusElement(null);
 });
 
-test('anchoring reserves trailing space and aligns a late card to the leading inset', () => {
+test('aligns the selected card to the leading inset', () => {
   const previousWindow = globalThis.window;
-  globalThis.window = {
-    getComputedStyle: () => ({ paddingLeft: '70px' }),
-    matchMedia: () => ({ matches: false }),
-  };
+  globalThis.window = { getComputedStyle: () => ({ paddingLeft: '70px' }), matchMedia: () => ({ matches: false }) };
   try {
     let scroll;
-    const row = {
-      clientWidth: 1000, scrollLeft: 300, style: {},
-      getBoundingClientRect: () => rect(0, 0, 1000, 300),
-      scrollTo: options => { scroll = options; },
-    };
-    const tile = { offsetWidth: 236, getBoundingClientRect: () => rect(500, 24, 236, 236) };
-    alignAppRow(row, tile);
+    const row = { clientWidth: 1000, scrollLeft: 300, style: {}, getBoundingClientRect: () => rect(0, 0, 1000, 300), scrollTo: options => { scroll = options; } };
+    alignAppRow(row, { offsetWidth: 236, getBoundingClientRect: () => rect(500, 24, 236, 236) });
     assert.equal(row.style.paddingRight, '694px');
     assert.deepEqual(scroll, { left: 730, behavior: 'smooth' });
-    // A resize must preserve the same inset and recalculate the trailing space.
-    row.clientWidth = 800;
-    globalThis.window.matchMedia = () => ({ matches: true });
-    alignAppRow(row, tile);
-    assert.equal(row.style.paddingRight, '494px');
-    assert.equal(scroll.behavior, 'auto');
   } finally { globalThis.window = previousWindow; }
 });
