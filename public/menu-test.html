@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu test</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; margin: 0; }
+  body { overflow: hidden; color: #fff; font-family: system-ui, sans-serif; background: #08112d url('/wallpaper/PS5background.JPG') center / cover no-repeat; }
+  main { position: relative; height: 100%; }
+  .copyright { position: absolute; right: clamp(24px, 4vw, 72px); bottom: clamp(16px, 3vh, 36px); margin: 0; color: #ffffffb3; font-weight: 500; font-size: clamp(11px, .85vw, 15px); text-shadow: 0 2px 6px #000; }
+  .brand-name { position: absolute; top: clamp(20px, 4vh, 48px); left: clamp(24px, 4vw, 72px); font-size: clamp(20px, 2vw, 36px); font-weight: 800; letter-spacing: .08em; text-shadow: 0 2px 10px #000b; }
+  .tile.addicted img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .tile.addicted span { position: absolute; bottom: 0; left: 0; width: 100%; padding: 8px; background: #000b; }
+  .nav-arrow { position: absolute; right: 1.2vw; top: 50%; transform: translateY(-50%); color: white; font-size: clamp(28px, 3vw, 52px); text-shadow: 0 2px 8px #000; pointer-events: none; }
+  .brand-name { display: flex; align-items: center; gap: clamp(10px, 1vw, 18px); font-family: system-ui, sans-serif; font-style: normal; font-weight: 700; letter-spacing: 0; }
+  .brand-name img { width: clamp(32px, 3vw, 52px); height: clamp(32px, 3vw, 52px); object-fit: contain; }
+  .brand-accent { color: #a5d8ff; font-weight: 700; }
+  .phone-control { position: absolute; left: clamp(24px, 4vw, 72px); bottom: clamp(80px, 10vh, 125px); display: flex; align-items: center; gap: 14px; max-width: min(30vw, 420px); color: #fff; font-size: clamp(11px, .95vw, 17px); line-height: 1.35; text-shadow: 0 2px 7px #000; }
+  .phone-control img { width: clamp(50px, 5vw, 80px); height: clamp(50px, 5vw, 80px); object-fit: contain; }
+  .phone-control span { color: #a7dcff; overflow-wrap: anywhere; }
+  .music-player { position: absolute; left: clamp(24px, 4vw, 72px); top: calc(clamp(20px, 4vh, 48px) + clamp(32px, 3vw, 52px) + 15px); display: flex; align-items: center; gap: 12px; color: #e3edff; font-size: clamp(13px, 1.1vw, 20px); text-shadow: 0 2px 6px #000a; }
+  .music-player button { width: clamp(30px, 2.4vw, 42px); height: clamp(30px, 2.4vw, 42px); display: grid; place-items: center; padding: 0; border: 2px solid #e3edff; border-radius: 50%; background: #06132b99; color: white; cursor: pointer; font-size: .8em; }
+  .music-player button:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+  .music-wave { display: flex; align-items: center; gap: 3px; height: 22px; }
+  .music-wave i { width: 2px; height: 2px; border-radius: 2px; background: #8ed8ff; }
+  .music-player.is-playing .music-wave i { animation: music-wave .7s ease-in-out infinite alternate; }
+  .music-player.is-playing .music-wave i:nth-child(2), .music-player.is-playing .music-wave i:nth-child(4) { animation-delay: -.35s; }
+  .music-player.is-playing .music-wave i:nth-child(3) { animation-delay: -.15s; }
+  @keyframes music-wave { from { height: 4px; } to { height: 20px; } }
+  @media (prefers-reduced-motion: reduce) { .music-player.is-playing .music-wave i { animation: none; height: 10px; } }
+  .brand-name { height: clamp(27px, 2.75vw, 51px); }
+  .brand-name img { width: clamp(27px, 2.75vw, 51px); height: clamp(27px, 2.75vw, 51px); }
+  .music-player { top: calc(clamp(20px, 4vh, 48px) + clamp(27px, 2.75vw, 51px) + 6px); height: clamp(18px, 1.5vw, 28px); }
+  .music-player button { width: clamp(18px, 1.5vw, 28px); height: clamp(18px, 1.5vw, 28px); }
+  .music-player, .clock-date { font-size: clamp(12px, 1vw, 19px); }
+  .bottom-controls { position: absolute; right: clamp(235px, 20vw, 370px); top: clamp(20px, 4vh, 48px); display: flex; gap: 10px; z-index: 5; }
+  .bottom-controls button { width: clamp(38px, 3vw, 48px); height: clamp(38px, 3vw, 48px); display: grid; place-items: center; padding: 9px; border: 1px solid #ffffff80; border-radius: 50%; background: #06132bba; color: white; cursor: pointer; }
+  .bottom-controls button:hover, .bottom-controls button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+  .bottom-controls svg { width: 100%; height: 100%; }
+  .settings-popup { position: absolute; right: 0; top: calc(100% + 10px); width: 220px; padding: 14px; border: 1px solid #ffffff55; border-radius: 12px; background: #08142df2; color: white; font-size: 14px; }
+  .settings-popup[hidden] { display: none; }
+  .clock { position: absolute; top: clamp(20px, 4vh, 48px); right: clamp(24px, 4vw, 72px); text-align: right; text-shadow: 0 2px 8px #0009; }
+  .clock-time { display: block; font-size: clamp(24px, 2.5vw, 46px); font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .clock-date { display: block; margin-top: 6px; color: #e3edff; font-size: clamp(12px, 1vw, 19px); }
+  .menu { position: absolute; top: 46%; width: 100%; transform: translateY(-50%); }
+  .menu-caption { position: absolute; left: max(3vw, 20px); bottom: 100%; margin: 0 0 6px; width: min(30vw, 500px); color: #fff; font-size: clamp(16px, 1.4vw, 26px); line-height: 1.3; font-weight: 600; text-shadow: 0 2px 10px #000; }
+  .row { display: flex; align-items: center; gap: clamp(12px, 1.4vw, 26px); overflow-x: auto; scrollbar-width: none; padding: 28px max(3vw, 20px) clamp(55px, 5vw, 85px); scroll-padding-inline: max(3vw, 20px); }
+  .row::-webkit-scrollbar { display: none; }
+  .tile { position: relative; flex: 0 0 clamp(130px, 14vw, 245px); aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; color: #fff; border: 2px solid #ffffff33; border-radius: 0; background: #06132bc7; cursor: pointer; outline: none; transition: border-color .2s, box-shadow .2s, background .2s, transform .2s; }
+  .tile[aria-current="true"] { border-color: #fff; background: #0a2451ed; box-shadow: 0 0 12px #77d7ff, 0 0 28px #316dff99; transform: scale(1.07); z-index: 1; }
+  .tile { overflow: visible; }
+  .tile[aria-current="true"]::after { content: "Start"; position: absolute; top: 100%; left: -2px; right: -2px; height: clamp(25px, 2.4vw, 40px); display: grid; place-items: center; background: #05070df2; color: white; font-size: clamp(13px, 1.1vw, 19px); font-weight: 500; border: 2px solid white; border-top: 0; }
+  .navigation-help { position: absolute; left: clamp(24px, 4vw, 72px); bottom: clamp(16px, 3vh, 36px); display: flex; align-items: center; gap: .6em; color: #fff; font-size: clamp(11px, .9vw, 16px); text-shadow: 0 2px 6px #000; }
+  .navigation-help img { width: 1.4em; height: 1.4em; object-fit: contain; }
+  .tile img { width: 80%; height: 65%; object-fit: contain; }
+  .tile .hdmi-icon { filter: brightness(0) invert(1); }
+  .tile span { font-size: clamp(13px, 1.2vw, 21px); font-weight: 600; text-align: center; }
+  .photo-row { position: absolute; top: 100%; left: 0; width: 100%; overflow: hidden; padding: clamp(8px, 1.2vh, 14px) 0; }
+  .photo-track { display: flex; width: max-content; animation: photo-scroll 60s linear infinite; }
+  .photo-group { display: flex; flex: none; gap: clamp(10px, 1.2vw, 22px); padding-right: clamp(10px, 1.2vw, 22px); }
+  .photo-card { flex: 0 0 clamp(125px, 15vw, 225px); aspect-ratio: 1.8; padding: clamp(6px, .65vw, 10px); border-radius: 7px; background: #080a10; box-shadow: 0 8px 24px #0007; }
+  .photo-card img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .phone-card { display: grid; place-items: center; width: 100%; height: 100%; background: #fff; color: #000; font-weight: 700; font-size: clamp(13px, 1.3vw, 22px); letter-spacing: .05em; text-align: center; padding: 8px; }
+  @keyframes photo-scroll { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .photo-track { animation: none; } }
+  .hint { margin: 8px 6vw 0; color: #ffffffb8; font-size: clamp(12px, .9vw, 16px); }
+  @media (prefers-reduced-motion: reduce) { .tile { transition: none; } }
+</style>
+</head>
+<body>
+<main><div class="brand-name"><img src="/icon/powershell1.ico" alt=""><span>Hisense<span class="brand-accent">26x</span></span></div><div class="music-player"><button id="music-toggle" type="button" aria-label="Lire la musique">▶</button><span>Tomadoi <span aria-hidden="true">·</span> By Yosuga no Sora</span><span class="music-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><audio id="music-audio" src="/SFX/tomadoi.mp3" loop preload="metadata"></audio></div><div class="clock" aria-label="Date et heure"><time class="clock-time" id="clock-time"></time><time class="clock-date" id="clock-date"></time></div><section class="menu" aria-label="Applications">
+  <p class="menu-caption">Why the fuck are we normalize having ads even when where not watching anything yet!?</p>
+  <div class="row">
+    <button class="tile addicted" type="button"><img src="/addicted.webp" alt=""><span>addicted</span></button>
+    <button class="tile youtube" type="button" aria-current="true"><img src="/logo/ytb.svg" alt=""><span>YouTube</span></button>
+    <button class="tile" type="button"><img src="/logo/Netflix.png" alt=""><span>Netflix</span></button>
+    <button class="tile" type="button"><img src="/logo/spotify.png" alt=""><span>Spotify</span></button>
+    <button class="tile" type="button"><img src="/logo/prime.svg" alt=""><span>Prime Video</span></button>
+    <button class="tile" type="button"><img class="hdmi-icon" src="/logo/HDMI.svg" alt=""><span>HDMI 1</span></button>
+    <button class="tile" type="button"><img class="hdmi-icon" src="/logo/HDMI.svg" alt=""><span>HDMI 2</span></button>
+    <button class="tile" type="button"><img class="hdmi-icon" src="/logo/HDMI.svg" alt=""><span>HDMI 3</span></button>
+  </div>
+  <span class="nav-arrow" aria-hidden="true">›</span>
+  <div class="photo-row" aria-label="Photos"><div class="photo-track">
+    <div class="photo-group"><div class="photo-card"><img src="/addicted.webp" alt=""></div>
+    <div class="photo-card"><img src="/CestTriste.jpg" alt=""></div>
+    <div class="photo-card"><img src="/games/confetti.jpg" alt=""></div>
+    <div class="photo-card"><img src="/242.g.jpeg" alt=""></div>
+    <div class="photo-card"><div class="phone-card">YOUR OWN PICTURES HERE SOON</div></div>
+    <div class="photo-card"><img src="/CestTriste.jpg" alt=""></div>
+    <div class="photo-card"><img src="/addicted.webp" alt=""></div>
+    <div class="photo-card"><img src="/games/confetti.jpg" alt=""></div>
+    <div class="photo-card"><img src="/242.g.jpeg" alt=""></div>
+    <div class="photo-card"><img src="/addicted.webp" alt=""></div>
+    <div class="photo-card"><img src="/CestTriste.jpg" alt=""></div></div>
+    <div class="photo-group" aria-hidden="true"><div class="photo-card"><img src="/addicted.webp" alt=""></div>
+    <div class="photo-card"><img src="/CestTriste.jpg" alt=""></div>
+    <div class="photo-card"><img src="/games/confetti.jpg" alt=""></div>
+    <div class="photo-card"><img src="/242.g.jpeg" alt=""></div>
+    <div class="photo-card"><div class="phone-card">YOUR OWN PICTURES HERE SOON</div></div>
+    <div class="photo-card"><img src="/CestTriste.jpg" alt=""></div>
+    <div class="photo-card"><img src="/addicted.webp" alt=""></div>
+    <div class="photo-card"><img src="/games/confetti.jpg" alt=""></div>
+    <div class="photo-card"><img src="/242.g.jpeg" alt=""></div>
+    <div class="photo-card"><img src="/addicted.webp" alt=""></div>
+    <div class="photo-card"><img src="/CestTriste.jpg" alt=""></div></div>
+  </div></div>
+</section><div class="bottom-controls"><button id="theme-toggle" type="button" aria-label="Changer le thème" title="Changer le thème"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1.4-3.4 1.5 1.5 0 0 1 1.1-2.6H18a3 3 0 0 0 3-3 9 9 0 0 0-9-9z"/><circle cx="7.5" cy="10" r="1"/><circle cx="11" cy="6.8" r="1"/><circle cx="15.5" cy="7.5" r="1"/></svg></button><button id="settings-toggle" type="button" aria-label="Paramètres" aria-expanded="false" title="Paramètres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9.5 3h5l.6 2.1 1.5.9 2.1-.5 2.5 4.3-1.5 1.6v1.7l1.5 1.6-2.5 4.3-2.1-.5-1.5.9-.6 2.1h-5l-.6-2.1-1.5-.9-2.1.5-2.5-4.3 1.5-1.6v-1.7L3 9.8l2.5-4.3 2.1.5 1.5-.9z"/><circle cx="12" cy="12" r="3"/></svg></button><div id="settings-popup" class="settings-popup" hidden>Settings coming soon.</div></div><div class="phone-control"><img src="/icon/QR.png" alt="QR code"><div>Scan to customize your menu.<br>Or open on your phone:<br><span>http://10.0.0.142:3001/control</span></div></div><div class="navigation-help"><span>← → Use the arrows to navigate</span><img src="/icon/X.svg" alt="X"><span>Select</span></div><p class="copyright">© 2026 @yanis26x · All rights reserved.</p></main>
+<script>
+  const themeToggle = document.querySelector('#theme-toggle');
+  let alternateTheme = false;
+  themeToggle.addEventListener('click', () => {
+    alternateTheme = !alternateTheme;
+    document.body.style.backgroundImage = `url("${alternateTheme ? '/wallpaper/frutigeraero8.jpg' : '/wallpaper/PS5background.JPG'}")`;
+  });
+  const settingsToggle = document.querySelector('#settings-toggle');
+  const settingsPopup = document.querySelector('#settings-popup');
+  settingsToggle.addEventListener('click', () => { settingsPopup.hidden = !settingsPopup.hidden; settingsToggle.setAttribute('aria-expanded', String(!settingsPopup.hidden)); });
+  const musicAudio = document.querySelector('#music-audio');
+  const musicToggle = document.querySelector('#music-toggle');
+  musicToggle.addEventListener('click', () => { if (musicAudio.paused) musicAudio.play().catch(() => {}); else musicAudio.pause(); });
+  musicAudio.addEventListener('play', () => { musicToggle.closest('.music-player').classList.add('is-playing'); musicToggle.textContent = '❚❚'; musicToggle.setAttribute('aria-label', 'Mettre la musique en pause'); });
+  musicAudio.addEventListener('pause', () => { musicToggle.closest('.music-player').classList.remove('is-playing'); musicToggle.textContent = '▶'; musicToggle.setAttribute('aria-label', 'Lire la musique'); });
+  function updateClock() {
+    const now = new Date();
+    document.querySelector('#clock-time').textContent = new Intl.DateTimeFormat('fr-CA', { hour: '2-digit', minute: '2-digit' }).format(now);
+    document.querySelector('#clock-date').textContent = new Intl.DateTimeFormat('fr-CA', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+  }
+  updateClock();
+  setInterval(updateClock, 10000);
+  const tiles = [...document.querySelectorAll('.tile')];
+  let selected = 1;
+  let audioContext;
+  function navigationSound() {
+    try { const AudioCtx = window.AudioContext || window.webkitAudioContext; if (!AudioCtx) return; audioContext ||= new AudioCtx(); if (audioContext.state === 'suspended') audioContext.resume(); const oscillator = audioContext.createOscillator(), gain = audioContext.createGain(); oscillator.frequency.value = 540; gain.gain.setValueAtTime(.025, audioContext.currentTime); gain.gain.exponentialRampToValueAtTime(.001, audioContext.currentTime + .06); oscillator.connect(gain); gain.connect(audioContext.destination); oscillator.start(); oscillator.stop(audioContext.currentTime + .06); } catch { /* Audio is optional on older TVs. */ }
+  }
+  function select(index, focus = false) {
+    const next = Math.max(0, Math.min(tiles.length - 1, index));
+    if (next !== selected) navigationSound();
+    selected = next;
+    tiles.forEach((tile, i) => { if (i === selected) tile.setAttribute('aria-current', 'true'); else tile.removeAttribute('aria-current'); });
+    if (focus) tiles[selected].focus({ preventScroll: true });
+    tiles[selected].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+  }
+  tiles.forEach((tile, i) => { tile.addEventListener('click', () => select(i, true)); tile.addEventListener('focus', () => select(i)); });
+  window.addEventListener('keydown', event => {
+    const direction = event.key === 'ArrowRight' || event.keyCode === 39 ? 1 : event.key === 'ArrowLeft' || event.keyCode === 37 ? -1 : 0;
+    if (!direction || (!document.activeElement.classList.contains('tile') && document.activeElement !== document.body)) return;
+    event.preventDefault();
+    select(selected + direction, true);
+  });
+</script>
+</body>
+</html>

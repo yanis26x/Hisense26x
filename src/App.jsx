@@ -74,11 +74,7 @@ function BrandedAppArtwork({ name }) {
     <span className={`branded-artwork ${name === "PlayStation" ? "playstation-artwork" : ""}`} aria-hidden="true">
       <span className="branded-category-icon">
         {name === "PlayStation" ? (
-          <svg className="playstation-symbols" viewBox="0 0 64 64" aria-hidden="true">
-            <rect x="5" y="6" width="22" height="22" />
-            <path d="m47 5 14 24H33zM5 37l23 23M28 37 5 60" />
-            <circle cx="47" cy="48" r="13" />
-          </svg>
+          <img className="service-category-logo" src="/mini-logo/playstation3.png" alt="" />
         ) : name === "Netflix" ? (
           <img className="service-category-logo" src="/logo/Netflix.png" alt="" />
         ) : name === "Prime Video" ? (
@@ -142,41 +138,53 @@ function getVidaaAPIResult() {
   return JSON.stringify(result, null, 2);
 }
 
-const terminalMessages = [
-  "system is suffering", "heartbeat: OK", "System alive. Unfortunately.",
-  "Warning, disk space almost full", "Blood curently moving in veins",
-  "New connection from MX64+8XM, Zoige, Ngawa Tibetan and Qiang Autonomous Prefecture, Sichuan, Chine, 624500",
-  "subject skin is strarting to burn", "a user just died from OD", "ERROR: organs missing",
-  "subject barely alive", "injecting 140mg of XXXXXX", "Thinking about a irreversible action...",
-  "pain level to high, system shutting down soon",
-];
-
-function TerminalMessages() {
-  const [lines, setLines] = useState([]);
-  const terminalRef = useRef(null);
-  useEffect(() => {
-    const addLine = () => {
-      const time = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
-      const message = terminalMessages[Math.floor(Math.random() * terminalMessages.length)];
-      setLines(previous => [...previous, { time, message }].slice(-20));
+function DashboardMessage({ text }) {
+  const ref = useRef(null);
+  useLayoutEffect(() => {
+    const element = ref.current;
+    if (!element) return;
+    const fit = () => {
+      let low = 4, high = 36;
+      for (let i = 0; i < 10; i++) {
+        const size = (low + high) / 2;
+        element.style.fontSize = `${size}px`;
+        if (element.scrollHeight <= element.clientHeight && element.scrollWidth <= element.clientWidth) low = size;
+        else high = size;
+      }
+      element.style.fontSize = `${low}px`;
     };
-    addLine();
-    const timer = setInterval(addLine, 2500);
-    return () => clearInterval(timer);
-  }, []);
+    fit();
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(fit) : null;
+    observer?.observe(element);
+    window.addEventListener("resize", fit);
+    return () => { observer?.disconnect(); window.removeEventListener("resize", fit); };
+  }, [text]);
+  return <p ref={ref} className="dashboard-message">{text}</p>;
+}
+
+function MusicPlayer({ active, visible }) {
+  const audioRef = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  const [pausedByUser, setPausedByUser] = useState(false);
   useEffect(() => {
-    if (terminalRef.current) terminalRef.current.scrollTop = terminalRef.current.scrollHeight;
-  }, [lines]);
-  return <div ref={terminalRef} className="personal-info-terminal" role="log" aria-label="System messages">{lines.map((line, index) => <div key={index}><span className="terminal-time">[{line.time}]</span> {line.message}</div>)}</div>;
+    if (!active || pausedByUser) return;
+    const tryPlay = () => audioRef.current?.play().catch(() => {});
+    tryPlay();
+    window.addEventListener("pointerdown", tryPlay);
+    window.addEventListener("keydown", tryPlay);
+    return () => { window.removeEventListener("pointerdown", tryPlay); window.removeEventListener("keydown", tryPlay); };
+  }, [active, pausedByUser]);
+  const toggle = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (!audio.paused) { setPausedByUser(true); audio.pause(); }
+    else { setPausedByUser(false); audio.play().catch(() => {}); }
+  };
+  return <div className="music-player" hidden={!visible}><audio ref={audioRef} src="/SFX/tomadoi.mp3" loop preload="metadata" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} /><span className="music-player-icon" aria-hidden="true">♫</span><span className="music-player-title">Tomadoi</span><button type="button" onClick={toggle} aria-label={playing ? "Pause music" : "Play music"}>{playing ? "❚❚" : "▶"}</button></div>;
 }
 
 function DashboardQr() {
-  const [showUrl, setShowUrl] = useState(false);
-  useEffect(() => {
-    const timer = setInterval(() => setShowUrl(value => !value), 5000);
-    return () => clearInterval(timer);
-  }, []);
-  return <div className="personal-info-qr"><img src="/icon/QR.png" alt="QR code pour modifier le dashboard" />{showUrl ? <small>or enter this URL <span>http://10.0.0.142:3001/control</span></small> : <span>Scan it to modify the Dashboard</span>}</div>;
+  return <div className="personal-info-qr"><img src="/icon/QR.png" alt="QR code pour modifier le dashboard" /></div>;
 }
 
 export default function App() {
@@ -762,6 +770,8 @@ export default function App() {
       )}
 
 
+      <MusicPlayer active={!introActive} visible={page === "home" && !galleryOpen && !folderExpanded} />
+
       {(standby || (page === "home" && !galleryOpen && !folderExpanded)) && (
         <aside className="personal-info" aria-label="Informations personnelles">
           {screenInfo.mode === "photos" && !standby ? (
@@ -771,9 +781,8 @@ export default function App() {
           ) : (<>
           <div className="personal-info-photo"><img src={(standby && screenInfo.mode === "photos" ? screenInfo.photos?.[0] : screenInfo.photo) || "/games/confetti.jpg"} alt="Photo personnelle" /></div>
           <div className="personal-info-content">
-            <strong className={standby ? "standby-title" : undefined}>{standby ? <>© 2026 <b>yanis26x</b> · All rights reserved.</> : "Custom Dashboard"}</strong>
-            {(standby || !screenInfo.message.trim()) && <div className={`personal-info-status ${!standby ? "personal-info-empty-status" : ""}`}><span aria-hidden="true" />{standby ? "click on any button to start" : "No message set, showing terminal instead"}</div>}
-            {screenInfo.message.trim() ? <p>{screenInfo.message}</p> : <TerminalMessages />}
+            <strong className={standby ? "standby-title" : undefined}>{standby ? <>© 2026 <b>yanis26x</b> · All rights reserved.</> : "Dashboard"}</strong>
+            <DashboardMessage text={screenInfo.message.trim() || "you can type what ever you want here! (exemple: dont forget to beat my wife when i finish watching TV). You can also change the picture to the left for somthing that while make you happy ( Xans pills )"} />
           </div>
           </>)}
           {standby ? <div className="personal-info-clock">{clock}</div> : <DashboardQr />}

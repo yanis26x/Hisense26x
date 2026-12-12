@@ -1894,3 +1894,18 @@ body { font-family: "Segoe UI", Arial, sans-serif; color: #fff; }
 @media (max-width: 600px) { .personal-info-content > p, .personal-info-content > .personal-info-terminal { width: 100%; } }
 .launcher .app-row .branded-category-icon { width: 96% !important; height: 96% !important; }
 .launcher .app-row .branded-category-icon .service-category-logo { transform: scale(1.25); }
+
+.launcher .app-row .branded-category-icon .service-category-logo { transform: scale(1.08); }
+.music-player { position: absolute; z-index: 3; right: 3%; bottom: 39%; display: flex; align-items: center; gap: .8vw; padding: .7vh .9vw; border: 1px solid #6583b655; border-radius: 10px; color: white; background: #08132edb; font-size: clamp(12px, 1vw, 18px); }
+.music-player-icon { color: #79caff; font-size: 1.35em; }
+.music-player button { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid #8ccfff77; border-radius: 50%; background: #ffffff18; color: white; cursor: pointer; }
+@media (max-width: 600px) { .music-player { bottom: 38%; } }
+
+.music-player[hidden] { display: none; }
+
+.personal-info-content > .dashboard-message { overflow: hidden; line-height: 1.25; }
+
+.personal-info-qr-caption { height: 4.5em; width: 100%; display: flex; align-items: flex-start; justify-content: center; }
+
+.launcher .app-row .app:not(.original-card) .app-artwork { background: rgba(0, 0, 0, .78) !important; }
+.personal-info-qr { top: 58%; }

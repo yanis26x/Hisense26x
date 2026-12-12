@@ -1,13 +1,429 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/icon/powershell1.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hisense26x</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hisense26x</title>
+<link rel="icon" href="/icon/powershell1.ico" type="image/x-icon">
+<style>
+  * { box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; margin: 0; }
+  body { overflow: hidden; color: #fff; font-family: system-ui, sans-serif; background: #08112d url('/wallpaper/PS5background.JPG') center / cover no-repeat; }
+  main { position: relative; height: 100%; }
+  .copyright { position: absolute; right: clamp(24px, 4vw, 72px); bottom: clamp(16px, 3vh, 36px); margin: 0; color: #ffffffb3; font-weight: 500; font-size: clamp(11px, .85vw, 15px); text-shadow: 0 2px 6px #000; }
+  .brand-name { position: absolute; top: clamp(20px, 4vh, 48px); left: clamp(24px, 4vw, 72px); font-size: clamp(20px, 2vw, 36px); font-weight: 800; letter-spacing: .08em; text-shadow: 0 2px 10px #000b; }
+  .tile.addicted img, .tile.friend img, .tile.sad img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .tile.addicted span, .tile.friend span { position: absolute; bottom: 0; left: 0; width: 100%; padding: 8px; background: #000b; }
+  .nav-arrow { position: absolute; right: 1.2vw; top: 50%; transform: translateY(-50%); color: white; font-size: clamp(28px, 3vw, 52px); text-shadow: 0 2px 8px #000; pointer-events: none; }
+  .brand-name { display: flex; align-items: center; gap: clamp(10px, 1vw, 18px); font-family: system-ui, sans-serif; font-style: normal; font-weight: 700; letter-spacing: 0; }
+  .brand-name img { width: clamp(32px, 3vw, 52px); height: clamp(32px, 3vw, 52px); object-fit: contain; }
+  .brand-accent { color: #a5d8ff; font-weight: 700; }
+  .phone-control { position: absolute; left: clamp(24px, 4vw, 72px); bottom: clamp(80px, 10vh, 125px); display: flex; align-items: center; gap: 14px; max-width: min(30vw, 420px); color: #fff; font-size: clamp(11px, .95vw, 17px); line-height: 1.35; text-shadow: 0 2px 7px #000; }
+  .phone-control img { width: clamp(50px, 5vw, 80px); height: clamp(50px, 5vw, 80px); object-fit: contain; }
+  .phone-control span { color: #a7dcff; overflow-wrap: anywhere; }
+  .music-player { display: none !important; position: absolute; left: clamp(24px, 4vw, 72px); top: calc(clamp(20px, 4vh, 48px) + clamp(32px, 3vw, 52px) + 15px); display: flex; align-items: center; gap: 12px; color: #e3edff; font-size: clamp(13px, 1.1vw, 20px); text-shadow: 0 2px 6px #000a; }
+  .music-player button { width: clamp(30px, 2.4vw, 42px); height: clamp(30px, 2.4vw, 42px); display: grid; place-items: center; padding: 0; border: 2px solid #e3edff; border-radius: 50%; background: #06132b99; color: white; cursor: pointer; font-size: .8em; }
+  .music-player button:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+  .music-wave { display: flex; align-items: center; gap: 3px; height: 22px; }
+  .music-wave i { width: 2px; height: 2px; border-radius: 2px; background: #8ed8ff; }
+  .music-player.is-playing .music-wave i { animation: music-wave .7s ease-in-out infinite alternate; }
+  .music-player.is-playing .music-wave i:nth-child(2), .music-player.is-playing .music-wave i:nth-child(4) { animation-delay: -.35s; }
+  .music-player.is-playing .music-wave i:nth-child(3) { animation-delay: -.15s; }
+  @keyframes music-wave { from { height: 4px; } to { height: 20px; } }
+  @media (prefers-reduced-motion: reduce) { .music-player.is-playing .music-wave i { animation: none; height: 10px; } }
+  .brand-name { height: clamp(27px, 2.75vw, 51px); }
+  .brand-name img { width: clamp(27px, 2.75vw, 51px); height: clamp(27px, 2.75vw, 51px); }
+  .music-player { top: calc(clamp(20px, 4vh, 48px) + clamp(27px, 2.75vw, 51px) + 6px); height: clamp(18px, 1.5vw, 28px); }
+  .music-player button { width: clamp(18px, 1.5vw, 28px); height: clamp(18px, 1.5vw, 28px); }
+  .music-player, .clock-date { font-size: clamp(12px, 1vw, 19px); }
+  .bottom-controls { position: absolute; left: clamp(255px, 23vw, 430px); top: clamp(20px, 4vh, 48px); display: flex; gap: clamp(14px, 1.1vw, 22px); z-index: 5; }
+  .top-track { display: flex; align-items: center; gap: 10px; color: #e3edff; font-size: clamp(12px, 1vw, 19px); white-space: nowrap; text-shadow: 0 2px 6px #000a; }
+  .top-track.is-playing .music-wave i { animation: music-wave .7s ease-in-out infinite alternate; }
+  .top-track.is-playing .music-wave i:nth-child(2), .top-track.is-playing .music-wave i:nth-child(4) { animation-delay: -.35s; }
+  .top-track.is-playing .music-wave i:nth-child(3) { animation-delay: -.15s; }
+  @media (prefers-reduced-motion: reduce) { .top-track.is-playing .music-wave i { animation: none; height: 10px; } }
+  main.sleep-mode .row, main.sleep-mode .menu-caption, main.sleep-mode .nav-arrow, main.sleep-mode .bottom-controls, main.sleep-mode .phone-control, main.sleep-mode .navigation-help { visibility: hidden; }
+  main.sleep-mode .photo-row { top: 50%; transform: translateY(-50%); }
+  main.sleep-mode .photo-card { flex-basis: auto; width: auto; height: clamp(180px, 27vh, 360px); aspect-ratio: auto; }
+  main.sleep-mode .photo-card img { width: auto; height: 100%; max-width: 45vw; object-fit: contain; }
+  main.sleep-mode .phone-card { width: clamp(220px, 28vw, 430px); }
+  .bottom-controls button { width: clamp(32px, 2.5vw, 40px); height: clamp(32px, 2.5vw, 40px); display: grid; place-items: center; padding: 9px; border: 1px solid #ffffff80; border-radius: 50%; background: #06132bba; color: white; cursor: pointer; }
+  .bottom-controls button:hover, .bottom-controls button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+  .bottom-controls svg { width: 100%; height: 100%; }
+  main.settings-open > :not(.settings-page):not(.brand-name) { visibility: hidden; }
+  .settings-page { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px; text-align: center; padding: 24px; color: #fff; }
+  .settings-page[hidden] { display: none; }
+  .settings-page h1 { margin: 0; font-size: clamp(28px, 3vw, 50px); }
+  .settings-page p { margin: 0; font-size: clamp(15px, 1.3vw, 24px); line-height: 1.5; }
+  .settings-qr { display: flex; align-items: center; gap: 20px; text-align: left; }
+  .settings-page img { width: clamp(110px, 12vw, 180px); height: auto; }
+  .settings-page a { color: #a7dcff; overflow-wrap: anywhere; }
+  .settings-page button { padding: 10px 24px; border: 1px solid #ffffff99; border-radius: 8px; background: #0a2048d9; color: white; font: inherit; cursor: pointer; }
+  .settings-page button:focus { outline: 3px solid white; outline-offset: 3px; }
+  .music-player button:focus, .bottom-controls button:focus { outline: 3px solid white; outline-offset: 4px; box-shadow: 0 0 14px #77d7ff; }
+  .intro-frame { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; z-index: 100; background: #050505; }
+  .screen-flash { position: fixed; inset: 0; z-index: 90; pointer-events: none; background: white; opacity: 0; }
+  .screen-flash.is-flashing { animation: screen-flash .6s ease-in-out 3; }
+  @keyframes screen-flash { 0%, 100% { opacity: 0; } 50% { opacity: .8; } }
+  @media (prefers-reduced-motion: reduce) { .screen-flash.is-flashing { animation-duration: 1ms; animation-iteration-count: 1; } }
+  .photo-row.special-photos .photo-card { position: relative; }
+  .photo-row.special-photos .photo-card::after { content: ""; position: absolute; inset: clamp(6px, .65vw, 10px); background: url('/CestTriste.jpg') center / cover; }
+  .app-notice { position: absolute; z-index: 10; top: calc(clamp(20px, 4vh, 48px) + clamp(27px, 2.75vw, 51px) + 18px); left: 0; padding: 18px 30px; font-size: clamp(20px, 2vw, 36px); font-weight: 700; border: 1px solid #ffffff60; border-radius: 0; background: #080a0ff5; color: white; box-shadow: 0 8px 24px #0008; opacity: 0; transform: translateX(-105%); transition: transform .3s ease, opacity .3s ease; pointer-events: none; }
+  .app-notice { display: flex; align-items: center; gap: 16px; min-width: clamp(320px, 32vw, 560px); padding: 7px 26px; }
+  .notice-icon { flex: 0 0 clamp(44px, 4vw, 64px); width: clamp(44px, 4vw, 64px); height: clamp(44px, 4vw, 64px); display: grid; place-items: center; border-radius: 50%; overflow: hidden; }
+  .notice-icon img { width: 100%; height: 100%; object-fit: cover; }
+  .notice-icon.error-icon { background: #e7292929; color: #ff5050; border: 2px solid #ff5050; font-size: clamp(28px, 2.5vw, 42px); font-weight: 800; }
+  .notice-content { display: grid; gap: 4px; text-align: left; }
+  .notice-title { font-size: clamp(14px, 1vw, 18px); line-height: 1.1; }
+  .notice-title.error-title { color: #ff5050; }
+  .notice-message { font-size: clamp(19px, 1.7vw, 30px); font-weight: 700; line-height: 1.3; }
+  .app-notice.is-visible { opacity: 1; transform: translateX(0); }
+  .clock { position: absolute; top: clamp(20px, 4vh, 48px); right: clamp(24px, 4vw, 72px); text-align: right; text-shadow: 0 2px 8px #0009; }
+  .clock-time { display: block; font-size: clamp(24px, 2.5vw, 46px); font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .clock-date { display: block; margin-top: 6px; color: #e3edff; font-size: clamp(12px, 1vw, 19px); }
+  .menu { position: absolute; top: 46%; width: 100%; transform: translateY(-50%); }
+  .menu-caption { position: absolute; left: max(3vw, 20px); bottom: 100%; margin: 0 0 6px; width: min(30vw, 500px); color: #fff; font-size: clamp(16px, 1.4vw, 26px); line-height: 1.3; font-weight: 600; text-shadow: 0 2px 10px #000; }
+  .row { display: flex; align-items: center; gap: clamp(12px, 1.4vw, 26px); overflow-x: auto; scrollbar-width: none; padding: 28px max(3vw, 20px) clamp(55px, 5vw, 85px); scroll-padding-inline: max(3vw, 20px); }
+  .row::-webkit-scrollbar { display: none; }
+  .tile { position: relative; flex: 0 0 clamp(130px, 14vw, 245px); aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; color: #fff; border: 2px solid #ffffff33; border-radius: 0; background: #06132bc7; cursor: pointer; outline: none; transition: border-color .2s, box-shadow .2s, background .2s, transform .2s; }
+  .tile[aria-current="true"].is-focused { border-color: #fff; background: #0a2451ed; box-shadow: 0 0 12px #77d7ff, 0 0 28px #316dff99; transform: scale(1.07); z-index: 1; }
+  .tile { overflow: visible; }
+  .tile[aria-current="true"].is-focused::after { content: "Start"; position: absolute; top: 100%; left: -2px; right: -2px; height: clamp(25px, 2.4vw, 40px); display: grid; place-items: center; background: #05070df2; color: white; font-size: clamp(13px, 1.1vw, 19px); font-weight: 500; border: 2px solid white; border-top: 0; }
+  .tile[aria-current="true"].is-focused::before { content: ""; position: absolute; z-index: 3; top: calc(100% + clamp(4px, .4vw, 7px)); right: 9px; width: clamp(17px, 1.5vw, 25px); height: clamp(17px, 1.5vw, 25px); background: url('/icon/cd.png') center / contain no-repeat; }
+  .tile.addicted[aria-current="true"].is-focused::after { content: "GET LOST"; }
+  .tile.sad[aria-current="true"].is-focused::after { content: "DONT ENTER"; color: #ff4242; }
+  .row.special-apps .tile:not(.sad) > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: none; }
+  .tile.addicted[aria-current="true"].is-focused::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='10' width='14' height='11' rx='2'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E"); }
+  .navigation-help { position: absolute; left: clamp(24px, 4vw, 72px); bottom: clamp(16px, 3vh, 36px); display: flex; align-items: center; gap: .6em; color: #fff; font-size: clamp(11px, .9vw, 16px); text-shadow: 0 2px 6px #000; }
+  .navigation-help img { width: 1.4em; height: 1.4em; object-fit: contain; }
+  main.app-colors-enabled .tile[data-selected-color] { transition: border-color .2s, box-shadow .2s, transform .2s; }
+  main.app-colors-enabled .tile[data-selected-color][aria-current="true"].is-focused { background: var(--selected-color); }
+  main.app-colors-enabled .tile[data-selected-color][aria-current="true"].is-focused > span { visibility: hidden; }
+  main.app-colors-enabled .tile[data-selected-color][aria-current="true"].is-focused[aria-label="Spotify"] > img,
+  main.app-colors-enabled .tile[data-selected-color][aria-current="true"].is-focused[aria-label="Netflix"] > img { filter: brightness(0); }
+  main.app-colors-enabled .tile[data-selected-color][aria-current="true"].is-focused[aria-label="Prime Video"] > img { filter: brightness(0) invert(1); }
+  .tile img { width: 80%; height: 65%; object-fit: contain; }
+  .tile.logo-only { gap: 0; }
+  .tile.logo-only > span { display: none; }
+  main.app-colors-enabled .tile.hdmi[aria-current="true"].is-focused > span { visibility: visible; }
+  .tile .hdmi-icon { filter: brightness(0) invert(1); }
+  .tile span { font-size: clamp(13px, 1.2vw, 21px); font-weight: 600; text-align: center; }
+  .photo-row { position: absolute; top: calc(100% - 12px); left: 0; width: 100%; overflow: hidden; padding: clamp(8px, 1.2vh, 14px) 0; }
+  .photo-track { display: flex; width: max-content; animation: photo-scroll 60s linear infinite; }
+  .photo-group { display: flex; flex: none; gap: clamp(10px, 1.2vw, 22px); padding-right: clamp(10px, 1.2vw, 22px); }
+  .photo-card { flex: 0 0 clamp(125px, 15vw, 225px); aspect-ratio: 1.8; padding: clamp(6px, .65vw, 10px); border-radius: 7px; background: #080a10; box-shadow: none; }
+  .photo-card { flex-basis: auto; width: auto; height: clamp(100px, 11vw, 170px); aspect-ratio: auto; }
+  .photo-card img { display: block; width: auto; height: 100%; max-width: 30vw; object-fit: contain; }
+  .photo-card .phone-card { width: clamp(125px, 15vw, 225px); }
+  .phone-card { display: grid; place-items: center; width: 100%; height: 100%; background: #fff; color: #000; font-weight: 700; font-size: clamp(13px, 1.3vw, 22px); letter-spacing: .05em; text-align: center; padding: 8px; }
+  @keyframes photo-scroll { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .photo-track { animation: none; } }
+  .hint { margin: 8px 6vw 0; color: #ffffffb8; font-size: clamp(12px, .9vw, 16px); }
+  @media (prefers-reduced-motion: reduce) { .tile { transition: none; } }
+</style>
+</head>
+<body>
+<iframe class="intro-frame" id="intro-frame" src="/intro.html" title="Écran de démarrage"></iframe><div class="screen-flash" aria-hidden="true"></div><main inert aria-hidden="true"><div class="app-notice" role="status" aria-live="polite"><div class="notice-icon" aria-hidden="true"></div><div class="notice-content"><strong class="notice-title"></strong><span class="notice-message"></span></div></div><div class="brand-name"><img src="/icon/powershell1.ico" alt=""><span>Hisense<span class="brand-accent">26x</span></span></div><div class="music-player"><button id="music-toggle" type="button" aria-label="Lire la musique">▶</button><span id="music-title">Tomadoi · By Yosuga no Sora</span><span class="music-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><audio id="music-audio" src="/SFX/tomadoi.mp3" loop preload="metadata"></audio></div><div class="clock" aria-label="Date et heure"><time class="clock-time" id="clock-time"></time><time class="clock-date" id="clock-date"></time></div><section class="menu" aria-label="Applications">
+  <p class="menu-caption">Why the fuck have we normalized having ads when we’re not even watching anything yet!?</p>
+  <div class="row">
+    <button class="tile addicted" type="button"><img src="/addicted.webp" alt=""><span>addicted</span></button>
+    <button class="tile youtube logo-only" type="button" aria-current="true" data-selected-color style="--selected-color:#ffffff" aria-label="YouTube"><img src="/logo/ytb.svg" alt=""><span>YouTube</span></button>
+    <button class="tile logo-only" type="button" data-selected-color style="--selected-color:#e50914" aria-label="Netflix"><img src="/logo/Netflix.png" alt=""><span>Netflix</span></button>
+    <button class="tile logo-only" type="button" data-selected-color style="--selected-color:#1ed760" aria-label="Spotify"><img src="/logo/spotify.png" alt=""><span>Spotify</span></button>
+    <button class="tile logo-only" type="button" data-selected-color style="--selected-color:#006ecb" aria-label="Prime Video"><img src="/logo/prime.svg" alt=""><span>Prime Video</span></button>
+    <button class="tile hdmi" type="button" data-selected-color style="--selected-color:#ffc077" aria-label="HDMI 1"><img class="hdmi-icon" src="/logo/HDMI.svg" alt=""><span>HDMI 1</span></button>
+    <button class="tile hdmi" type="button" data-selected-color style="--selected-color:#f68a32" aria-label="HDMI 2"><img class="hdmi-icon" src="/logo/HDMI.svg" alt=""><span>HDMI 2</span></button>
+    <button class="tile hdmi" type="button" data-selected-color style="--selected-color:#c44e12" aria-label="HDMI 3"><img class="hdmi-icon" src="/logo/HDMI.svg" alt=""><span>HDMI 3</span></button>
+    <button class="tile friend" type="button" aria-label="Friend"><img src="/games/confetti.jpg" alt=""></button>
+    <button class="tile sad" type="button" aria-label="Cest Triste"><img src="/CestTriste.jpg" alt=""></button>
+  </div>
+  <span class="nav-arrow" aria-hidden="true">›</span>
+  <div class="photo-row" aria-label="Photos"><div class="photo-track">
+    <div class="photo-group"><div class="photo-card"><img src="/addicted.webp" alt=""></div>
+    <div class="photo-card"><img src="/CestTriste.jpg" alt=""></div>
+    <div class="photo-card"><img src="/games/confetti.jpg" alt=""></div>
+    <div class="photo-card"><img src="/242.g.jpeg" alt=""></div>
+    <div class="photo-card"><img src="/blueSkyHappy.jpg" alt=""></div>
+    <div class="photo-card"><img src="/BloodMask.jpeg" alt=""></div>
+    <div class="photo-card"><img src="/ghost_room.JPG" alt=""></div>
+    <div class="photo-card"><img src="/eyes.jpg" alt=""></div>
+    <div class="photo-card"><img src="/playingGuitars.jpg" alt=""></div>
+    <div class="photo-card"><img src="/inClassHappy.jpg" alt=""></div>
+    <div class="photo-card"><img src="/hug.jpg" alt=""></div>
+    <div class="photo-card"><img src="/eyesContact.jpg" alt=""></div>
+    <div class="photo-card"><img src="/lamp_cover.jpg" alt=""></div>
+    <div class="photo-card"><img src="/CestTriste.jpg" alt=""></div>
+    <div class="photo-card"><img src="/addicted.webp" alt=""></div>
+    <div class="photo-card"><img src="/games/confetti.jpg" alt=""></div>
+    <div class="photo-card"><img src="/242.g.jpeg" alt=""></div>
+    <div class="photo-card"><img src="/blueSkyHappy.jpg" alt=""></div>
+    <div class="photo-card"><img src="/BloodMask.jpeg" alt=""></div>
+    <div class="photo-card"><img src="/ghost_room.JPG" alt=""></div>
+    <div class="photo-card"><img src="/eyes.jpg" alt=""></div>
+    <div class="photo-card"><img src="/playingGuitars.jpg" alt=""></div>
+    <div class="photo-card"><img src="/inClassHappy.jpg" alt=""></div>
+    <div class="photo-card"><img src="/hug.jpg" alt=""></div>
+    <div class="photo-card"><img src="/eyesContact.jpg" alt=""></div>
+    <div class="photo-card"><img src="/lamp_cover.jpg" alt=""></div>
+    <div class="photo-card"><img src="/addicted.webp" alt=""></div>
+    <div class="photo-card"><img src="/CestTriste.jpg" alt=""></div></div>
+    <div class="photo-group" aria-hidden="true"><div class="photo-card"><img src="/addicted.webp" alt=""></div>
+    <div class="photo-card"><img src="/CestTriste.jpg" alt=""></div>
+    <div class="photo-card"><img src="/games/confetti.jpg" alt=""></div>
+    <div class="photo-card"><img src="/242.g.jpeg" alt=""></div>
+    <div class="photo-card"><img src="/blueSkyHappy.jpg" alt=""></div>
+    <div class="photo-card"><img src="/BloodMask.jpeg" alt=""></div>
+    <div class="photo-card"><img src="/ghost_room.JPG" alt=""></div>
+    <div class="photo-card"><img src="/eyes.jpg" alt=""></div>
+    <div class="photo-card"><img src="/playingGuitars.jpg" alt=""></div>
+    <div class="photo-card"><img src="/inClassHappy.jpg" alt=""></div>
+    <div class="photo-card"><img src="/hug.jpg" alt=""></div>
+    <div class="photo-card"><img src="/eyesContact.jpg" alt=""></div>
+    <div class="photo-card"><img src="/lamp_cover.jpg" alt=""></div>
+    <div class="photo-card"><img src="/CestTriste.jpg" alt=""></div>
+    <div class="photo-card"><img src="/addicted.webp" alt=""></div>
+    <div class="photo-card"><img src="/games/confetti.jpg" alt=""></div>
+    <div class="photo-card"><img src="/242.g.jpeg" alt=""></div>
+    <div class="photo-card"><img src="/blueSkyHappy.jpg" alt=""></div>
+    <div class="photo-card"><img src="/BloodMask.jpeg" alt=""></div>
+    <div class="photo-card"><img src="/ghost_room.JPG" alt=""></div>
+    <div class="photo-card"><img src="/eyes.jpg" alt=""></div>
+    <div class="photo-card"><img src="/playingGuitars.jpg" alt=""></div>
+    <div class="photo-card"><img src="/inClassHappy.jpg" alt=""></div>
+    <div class="photo-card"><img src="/hug.jpg" alt=""></div>
+    <div class="photo-card"><img src="/eyesContact.jpg" alt=""></div>
+    <div class="photo-card"><img src="/lamp_cover.jpg" alt=""></div>
+    <div class="photo-card"><img src="/addicted.webp" alt=""></div>
+    <div class="photo-card"><img src="/CestTriste.jpg" alt=""></div></div>
+  </div></div>
+</section><section class="settings-page" id="settings-page" aria-labelledby="settings-title" hidden><h1 id="settings-title">Settings</h1><div class="settings-qr"><img src="/icon/QR.png" alt="QR code"><p>Scan to customize your menu.<br>Or open on your phone:<br><a href="http://10.0.0.142:3001/control">http://10.0.0.142:3001/control</a></p></div><p>Still working on it....</p><button type="button" id="caption-choice">Menu text: shown</button><button type="button" id="sound-choice">Navigation sound: PS4</button><button type="button" id="app-color-choice">Selected app colors: off</button><button type="button" id="settings-back">Back to Home</button></section><div class="bottom-controls"><button id="sleep-toggle" type="button" aria-label="Activer la veille" title="Veille"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 15.4A8.7 8.7 0 0 1 8.6 4a8.7 8.7 0 1 0 11.4 11.4Z"/></svg></button><button id="theme-toggle" type="button" aria-label="Changer le thème" title="Changer le thème"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1.4-3.4 1.5 1.5 0 0 1 1.1-2.6H18a3 3 0 0 0 3-3 9 9 0 0 0-9-9z"/><circle cx="7.5" cy="10" r="1"/><circle cx="11" cy="6.8" r="1"/><circle cx="15.5" cy="7.5" r="1"/></svg></button><button id="settings-toggle" type="button" aria-label="Paramètres" aria-expanded="false" title="Paramètres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9.5 3h5l.6 2.1 1.5.9 2.1-.5 2.5 4.3-1.5 1.6v1.7l1.5 1.6-2.5 4.3-2.1-.5-1.5.9-.6 2.1h-5l-.6-2.1-1.5-.9-2.1.5-2.5-4.3 1.5-1.6v-1.7L3 9.8l2.5-4.3 2.1.5 1.5-.9z"/><circle cx="12" cy="12" r="3"/></svg></button><button id="top-music-toggle" type="button" aria-label="Lire la musique" title="Lire ou mettre en pause">▶</button><div class="top-track"><span id="top-music-title">Tomadoi · By Yosuga no Sora</span><span class="music-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div></div><div class="phone-control"><img src="/icon/QR.png" alt="QR code"><div>Scan to customize your menu.<br>Or open on your phone:<br><span>http://10.0.0.142:3001/control</span></div></div><div class="navigation-help"><span>← → Use the arrows to navigate</span><img src="/icon/X.svg" alt="X"><span>Select</span></div><p class="copyright">© 2026 @yanis26x · All rights reserved.</p></main>
+<script>
+  const sleepToggle = document.querySelector('#sleep-toggle');
+  let sleeping = false;
+  let sleepStartedAt = 0;
+  sleepToggle.addEventListener('click', () => { sleeping = true; sleepStartedAt = Date.now(); document.querySelector('main').classList.add('sleep-mode'); sleepToggle.blur(); });
+  function wakeUp(event) {
+    if (!sleeping || (event.type === 'pointermove' && Date.now() - sleepStartedAt < 400)) return;
+    sleeping = false; document.querySelector('main').classList.remove('sleep-mode');
+    if (event.cancelable) event.preventDefault();
+    event.stopImmediatePropagation();
+    tiles[selected].focus({ preventScroll: true });
+  }
+  ['keydown', 'pointerdown', 'pointermove', 'touchstart'].forEach(type => window.addEventListener(type, wakeUp, { capture: true, passive: false }));
+  const themeToggle = document.querySelector('#theme-toggle');
+  let alternateTheme = false;
+  themeToggle.addEventListener('click', () => {
+    if (previousBackground !== null) return;
+    alternateTheme = !alternateTheme;
+    document.body.style.backgroundImage = `url("${alternateTheme ? '/wallpaper/frutigeraero8.jpg' : '/wallpaper/PS5background.JPG'}")`;
+  });
+  const settingsToggle = document.querySelector('#settings-toggle');
+  const settingsPage = document.querySelector('#settings-page');
+  const settingsBack = document.querySelector('#settings-back');
+  const mainPage = document.querySelector('main');
+  function openSettings() { settingsPage.hidden = false; mainPage.classList.add('settings-open'); settingsToggle.setAttribute('aria-expanded', 'true'); settingsBack.focus(); }
+  settingsToggle.addEventListener('click', openSettings);
+  function closeSettings() { settingsPage.hidden = true; mainPage.classList.remove('settings-open'); settingsToggle.setAttribute('aria-expanded', 'false'); settingsToggle.focus(); }
+  settingsBack.addEventListener('click', closeSettings);
+  const musicAudio = document.querySelector('#music-audio');
+  const musicToggle = document.querySelector('#music-toggle');
+  const topMusicToggle = document.querySelector('#top-music-toggle');
+  const topTrack = document.querySelector('.top-track');
+  const topMusicTitle = document.querySelector('#top-music-title');
+  function syncMusicButtons() { topMusicToggle.textContent = musicToggle.textContent; topMusicToggle.setAttribute('aria-label', musicToggle.getAttribute('aria-label')); topTrack.classList.toggle('is-playing', musicToggle.closest('.music-player').classList.contains('is-playing')); topMusicTitle.textContent = document.querySelector('#music-title').textContent; }
+  new MutationObserver(syncMusicButtons).observe(musicToggle, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['aria-label'] });
+  new MutationObserver(syncMusicButtons).observe(document.querySelector('#music-title'), { childList: true, characterData: true, subtree: true });
+  topMusicToggle.addEventListener('click', () => musicToggle.click());
+  syncMusicButtons();
+  let musicPausedByUser = false;
+  musicAudio.muted = false; musicAudio.volume = 1;
+  function startMusic() { if (!musicPausedByUser && musicAudio.paused && previousBackground === null) musicAudio.play().catch(() => {}); }
+  musicToggle.addEventListener('click', () => { if (previousBackground !== null) { if (specialAudio.paused) specialAudio.play().catch(restoreBackground); else specialAudio.pause(); return; } if (musicAudio.paused) { musicPausedByUser = false; musicAudio.play().catch(() => {}); } else { musicPausedByUser = true; musicAudio.pause(); } });
+  ['keydown', 'pointerdown'].forEach(type => window.addEventListener(type, () => { if (!document.querySelector('#intro-frame')) startMusic(); }, true));
+  musicAudio.addEventListener('playing', () => { musicToggle.closest('.music-player').classList.add('is-playing'); musicToggle.textContent = '❚❚'; musicToggle.setAttribute('aria-label', 'Mettre la musique en pause'); });
+  musicAudio.addEventListener('pause', () => { musicToggle.closest('.music-player').classList.remove('is-playing'); musicToggle.textContent = '▶'; musicToggle.setAttribute('aria-label', 'Lire la musique'); });
+  function updateClock() {
+    const now = new Date();
+    document.querySelector('#clock-time').textContent = new Intl.DateTimeFormat('fr-CA', { hour: '2-digit', minute: '2-digit' }).format(now);
+    document.querySelector('#clock-date').textContent = new Intl.DateTimeFormat('en-CA', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+  }
+  updateClock();
+  setInterval(updateClock, 10000);
+  const tiles = [...document.querySelectorAll('.tile')];
+  let selected = 1;
+  const captionChoice = document.querySelector('#caption-choice');
+  const menuCaption = document.querySelector('.menu-caption');
+  let captionVisible = true;
+  try { captionVisible = localStorage.getItem('hisense-menu-caption') !== 'hidden'; } catch { /* Storage may be unavailable. */ }
+  function updateCaption() { menuCaption.hidden = !captionVisible; captionChoice.textContent = `Menu text: ${captionVisible ? 'shown' : 'hidden'}`; captionChoice.setAttribute('aria-pressed', String(captionVisible)); }
+  updateCaption();
+  captionChoice.addEventListener('click', () => { captionVisible = !captionVisible; try { localStorage.setItem('hisense-menu-caption', captionVisible ? 'shown' : 'hidden'); } catch { /* Storage may be unavailable. */ } updateCaption(); });
+  const appColorChoice = document.querySelector('#app-color-choice');
+  let appColorsEnabled = false;
+  try { appColorsEnabled = localStorage.getItem('hisense-app-colors') === 'true'; } catch { /* Storage may be unavailable. */ }
+  function updateAppColors() { mainPage.classList.toggle('app-colors-enabled', appColorsEnabled); appColorChoice.textContent = `Selected app colors: ${appColorsEnabled ? 'on' : 'off'}`; appColorChoice.setAttribute('aria-pressed', String(appColorsEnabled)); }
+  updateAppColors();
+  appColorChoice.addEventListener('click', () => { appColorsEnabled = !appColorsEnabled; try { localStorage.setItem('hisense-app-colors', String(appColorsEnabled)); } catch { /* Storage may be unavailable. */ } updateAppColors(); });
+  let soundMode = 'ps4';
+  try { if (localStorage.getItem('hisense-navigation-sound') === 'classic') soundMode = 'classic'; } catch { /* Storage may be unavailable. */ }
+  const soundChoice = document.querySelector('#sound-choice');
+  function updateSoundChoice() { soundChoice.textContent = `Navigation sound: ${soundMode === 'classic' ? 'Classic' : 'PS4'}`; }
+  updateSoundChoice();
+  soundChoice.addEventListener('click', () => { soundMode = soundMode === 'ps4' ? 'classic' : 'ps4'; try { localStorage.setItem('hisense-navigation-sound', soundMode); } catch { /* Storage may be unavailable. */ } updateSoundChoice(); navigationSound(); });
+  let effectsAudio;
+  const effectBuffers = new Map();
+  const effectFiles = ['/SFX/ps4-home-button.mp3', '/SFX/ps4-cant-trophy.mp3', '/SFX/ps4-notification.mp3', '/SFX/evil_laugh4.mp3'];
+  function effectsContext() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return null;
+    if (!effectsAudio) effectsAudio = new AudioCtx();
+    if (effectsAudio.state === 'suspended') effectsAudio.resume().catch(() => {});
+    return effectsAudio;
+  }
+  function prepareEffects() {
+    try {
+      const context = effectsContext();
+      if (!context) return;
+      effectFiles.forEach(path => {
+        if (effectBuffers.has(path)) return;
+        const pending = fetch(path).then(response => { if (!response.ok) throw Error('Sound unavailable'); return response.arrayBuffer(); }).then(data => new Promise((resolve, reject) => { const result = context.decodeAudioData(data, resolve, reject); if (result && result.then) result.then(resolve, reject); })).catch(() => null);
+        effectBuffers.set(path, pending);
+      });
+    } catch { /* Effects are optional on TVs without Web Audio. */ }
+  }
+  function playEffect(path) {
+    try {
+      const context = effectsContext();
+      if (!context) return;
+      if (!effectBuffers.has(path)) prepareEffects();
+      const pending = effectBuffers.get(path);
+      if (!pending) return;
+      pending.then(buffer => { if (!buffer || context.state !== 'running') return; const source = context.createBufferSource(); source.buffer = buffer; source.connect(context.destination); source.start(0); }).catch(() => {});
+    } catch { /* Do not interrupt music if effects are unsupported. */ }
+  }
+  ['keydown', 'pointerdown'].forEach(type => window.addEventListener(type, prepareEffects, { capture: true, once: true }));
+  function navigationSound() {
+    if (soundMode === 'ps4') { playEffect('/SFX/ps4-home-button.mp3'); return; }
+    try { const context = effectsContext(); if (!context) return; const oscillator = context.createOscillator(), gain = context.createGain(); oscillator.frequency.value = 540; gain.gain.setValueAtTime(.025, context.currentTime); gain.gain.exponentialRampToValueAtTime(.001, context.currentTime + .06); oscillator.connect(gain); gain.connect(context.destination); oscillator.start(); oscillator.stop(context.currentTime + .06); } catch { /* Effects are optional. */ }
+  }
+  let specialPresses = 0;
+  function select(index, focus = false) {
+    const next = Math.max(0, Math.min(tiles.length - 1, index));
+    if (next !== selected) { specialPresses = 0; navigationSound(); }
+    selected = next;
+    tiles.forEach((tile, i) => { if (i === selected) tile.setAttribute('aria-current', 'true'); else tile.removeAttribute('aria-current'); });
+    if (focus) tiles[selected].focus({ preventScroll: true });
+    tiles[selected].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+  }
+  let noticeTimer;
+  const notice = document.querySelector('.app-notice');
+  function showNotice(tile) {
+    clearTimeout(noticeTimer);
+    const friend = tile.classList.contains('friend'), addicted = tile.classList.contains('addicted');
+    const icon = notice.querySelector('.notice-icon'), title = notice.querySelector('.notice-title');
+    icon.classList.toggle('error-icon', !friend);
+    title.classList.toggle('error-title', !friend);
+    icon.replaceChildren();
+    if (friend) { const avatar = document.createElement('img'); avatar.src = '/games/confetti.jpg'; avatar.alt = ''; icon.append(avatar); } else icon.textContent = '!';
+    title.textContent = friend ? '@yanis26x' : 'Error';
+    notice.querySelector('.notice-message').textContent = addicted ? 'GET LOST' : friend ? 'wanna be friend!?' : 'Not Working 4 now...';
+    playEffect(friend ? '/SFX/ps4-notification.mp3' : '/SFX/ps4-cant-trophy.mp3');
+    notice.classList.add('is-visible');
+    noticeTimer = setTimeout(() => notice.classList.remove('is-visible'), 3000);
+  }
+  const specialAudio = new Audio('/SFX/nosgov.mp3');
+  specialAudio.preload = 'auto';
+  let previousBackground = null;
+  const flash = document.querySelector('.screen-flash');
+  const photoRow = document.querySelector('.photo-row');
+  const appRow = document.querySelector('.row');
+  const appImages = [...appRow.querySelectorAll('.tile:not(.sad) > img')];
+  let savedAppImages = [];
+  const musicTitle = document.querySelector('#music-title');
+  function restoreBackground() {
+    if (previousBackground === null) return;
+    document.body.style.backgroundImage = previousBackground;
+    previousBackground = null;
+    flash.classList.remove('is-flashing');
+    photoRow.classList.remove('special-photos');
+    appRow.classList.remove('special-apps');
+    appImages.forEach((image, index) => { if (savedAppImages[index] !== undefined) image.src = savedAppImages[index]; });
+    savedAppImages = [];
+    themeToggle.removeAttribute('aria-disabled');
+    musicTitle.textContent = 'Tomadoi · By Yosuga no Sora';
+    musicToggle.closest('.music-player').classList.remove('is-playing');
+    musicToggle.textContent = '▶';
+    musicToggle.setAttribute('aria-label', 'Lire la musique');
+  }
+  flash.addEventListener('animationend', () => { flash.classList.remove('is-flashing'); if (previousBackground !== null) photoRow.classList.add('special-photos'); });
+  specialAudio.addEventListener('play', () => { musicToggle.closest('.music-player').classList.add('is-playing'); musicToggle.textContent = '❚❚'; musicToggle.setAttribute('aria-label', 'Mettre la musique en pause'); });
+  specialAudio.addEventListener('pause', () => { if (previousBackground !== null) { musicToggle.closest('.music-player').classList.remove('is-playing'); musicToggle.textContent = '▶'; musicToggle.setAttribute('aria-label', 'Lire la musique'); } });
+  specialAudio.addEventListener('ended', restoreBackground);
+  specialAudio.addEventListener('error', restoreBackground);
+  function playSpecial() {
+    if (previousBackground !== null) return;
+    musicPausedByUser = true;
+    musicAudio.pause();
+    if (previousBackground === null) previousBackground = document.body.style.backgroundImage;
+    document.body.style.backgroundImage = 'none';
+    document.body.style.backgroundColor = '#000';
+    themeToggle.setAttribute('aria-disabled', 'true');
+    musicTitle.textContent = 'i love nosgov · By Yuri Online';
+    savedAppImages = appImages.map(image => image.src);
+    appImages.forEach(image => { image.src = '/CestTriste.jpg'; });
+    appRow.classList.add('special-apps');
+    flash.classList.add('is-flashing');
+    specialAudio.currentTime = 0;
+    specialAudio.play().catch(restoreBackground);
+  }
+  tiles.forEach((tile, i) => { tile.addEventListener('click', () => { select(i, true); if (tile.classList.contains('sad')) { if (++specialPresses === 3) { specialPresses = 0; playSpecial(); } } else { specialPresses = 0; showNotice(tile); } }); tile.addEventListener('focus', () => { tile.classList.add('is-focused'); select(i); }); tile.addEventListener('blur', () => { tile.classList.remove('is-focused'); if (tile.classList.contains('sad')) specialPresses = 0; }); });
+  window.addEventListener('message', event => {
+    const frame = document.querySelector('#intro-frame');
+    if (event.origin !== location.origin || !frame || event.source !== frame.contentWindow || event.data !== 'hisense-intro-complete') return;
+    frame.remove();
+    startMusic();
+    const main = document.querySelector('main'); main.inert = false; main.removeAttribute('aria-hidden');
+    tiles[selected].focus({ preventScroll: true });
+  });
+  window.addEventListener('keydown', event => {
+    if (!settingsPage.hidden) { if (['Escape', 'Backspace', 'BrowserBack', 'GoBack'].includes(event.key) || [461, 10009].includes(event.keyCode)) { event.preventDefault(); closeSettings(); } else if (['ArrowUp', 'ArrowDown'].includes(event.key) || [38, 40].includes(event.keyCode)) { event.preventDefault(); const options = [captionChoice, soundChoice, appColorChoice, settingsBack]; const direction = event.key === 'ArrowUp' || event.keyCode === 38 ? -1 : 1; const current = options.indexOf(document.activeElement); options[Math.max(0, Math.min(options.length - 1, current + direction))].focus(); } return; }
+    const keys = { 37: 'ArrowLeft', 38: 'ArrowUp', 39: 'ArrowRight', 40: 'ArrowDown' };
+    const key = ['ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown'].includes(event.key) ? event.key : keys[event.keyCode || event.which];
+    if (!key) return;
+    const current = document.activeElement;
+    const inApps = current.classList.contains('tile') || current === document.body;
+    let target = null;
+    if (inApps) {
+      if (key === 'ArrowUp') target = sleepToggle;
+      else if (key === 'ArrowLeft' || key === 'ArrowRight') {
+        event.preventDefault();
+        select(selected + (key === 'ArrowRight' ? 1 : -1), true);
+        return;
+      }
+    } else if (current === musicToggle) {
+      if (key === 'ArrowUp' || key === 'ArrowRight') target = themeToggle;
+      else if (key === 'ArrowDown') target = tiles[selected];
+    } else if (current === sleepToggle) {
+      if (key === 'ArrowRight') target = themeToggle;
+      else if (key === 'ArrowDown') target = tiles[selected];
+    } else if (current === themeToggle) {
+      if (key === 'ArrowLeft') target = sleepToggle;
+      else if (key === 'ArrowRight') target = settingsToggle;
+      else if (key === 'ArrowDown') target = tiles[selected];
+    } else if (current === settingsToggle) {
+      if (key === 'ArrowLeft') target = themeToggle;
+      else if (key === 'ArrowRight') target = topMusicToggle;
+      else if (key === 'ArrowDown') target = tiles[selected];
+    } else if (current === topMusicToggle) {
+      if (key === 'ArrowLeft') target = settingsToggle;
+      else if (key === 'ArrowDown') target = tiles[selected];
+    }
+    if (target) {
+      event.preventDefault();
+      target.focus({ preventScroll: true });
+      if (target.classList.contains('tile')) select(selected);
+    }
+  });
+</script>
+</body>
 </html>

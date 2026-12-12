@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Startup</title><link rel="stylesheet" href="/intro.css"></head>
+<body><section class="startup-warning" role="alert">
+<header class="english-warning-banner" id="banner" lang="en" hidden><img class="english-banner-pentagram" src="/icon/pentagram.png" alt=""></header>
+<div class="gc-warning-screen jp-warning-screen" id="screen">
+<div id="japanese">
+<h1 class="gc-warning-title"><svg viewBox="0 0 60 56" aria-hidden="true"><path d="M30 2 58 54H2z" fill="#ffe33b"/><path d="M30 17v19" stroke="#171406" stroke-width="6" stroke-linecap="round"/><circle cx="30" cy="45" r="3" fill="#171406"/></svg><span><ruby>警告<rt>けいこく</rt></ruby> - <ruby>健康<rt>けんこう</rt></ruby>と<ruby>安全<rt>あんぜん</rt></ruby>のために</span></h1>
+<div class="gc-warning-body"><p>ご<ruby>使用<rt>しよう</rt></ruby>の<ruby>前<rt>まえ</rt></ruby>に<ruby>取扱説明書<rt>とりあつかいせつめいしょ</rt></ruby>の「<ruby>安全<rt>あんぜん</rt></ruby>に<ruby>使用<rt>しよう</rt></ruby>し<br>ていただくために…」をお<ruby>読<rt>よ</rt></ruby>みください。</p><p>ここには、あなたの<ruby>健康<rt>けんこう</rt></ruby>と<ruby>安全<rt>あんぜん</rt></ruby>のための<br><ruby>大切<rt>たいせつ</rt></ruby>な<ruby>内容<rt>ないよう</rt></ruby>が<ruby>書<rt>か</rt></ruby>かれています。</p></div>
+<div class="gc-warning-information"><p>この<ruby>内容<rt>ないよう</rt></ruby>はホームページでも<ruby>見<rt>み</rt></ruby>ることができます。</p><span>https://soundcloud.com/ca-hed-cobraz/mantra-good-i-casted-so-many</span><p class="intro-japanese-message">私はもうすぐ死ぬ。それは分かっている。</p></div></div>
+<div id="english" class="english-warning-content" lang="en" hidden><h1 class="gc-warning-title"><span>WARNING</span><img class="warning-blood-logo" src="/logo/bloodPlusWhite.png" alt="Blood Plus"></h1><div class="gc-warning-body"><p class="firmware-device-note">Developed using a <strong>Hisense 50A6KV.</strong> Compatibility with other devices and firmware versions has not been verified.</p><div class="firmware-danger"><span class="firmware-danger-label">SYSTEM INTEGRITY AT RISK</span><p>Modifying firmware, flashing incompatible files or interrupting an update can corrupt the system and <strong>BRICK YOUR TV.</strong></p><p>Your screen may never turn on again. A factory reset may not restore it. Recovery may require professional repair.</p></div><p class="firmware-final-warning">Use this app at your own risk.<br><strong>If you can see this message, it’s already too late.</strong></p></div><div class="gc-warning-information"><p class="firmware-scar">Scar doesn’t disappear.</p><p>To get help, visit:</p><span>https://soundcloud.com/ca-hed-cobraz/mantra-good-i-casted-so-many</span></div></div></div>
+<button type="button" class="intro-skip" id="skip" lang="en">SKIP</button></section><audio id="startup-audio" src="/SFX/startup.mp3" preload="auto"></audio>
+<script>
+const sound = document.querySelector('#startup-audio');
+function playStartup() { if (sound.paused && !sound.ended) sound.play().catch(() => {}); }
+playStartup();
+window.addEventListener('pointerdown', playStartup, { once: true });
+window.addEventListener('keydown', playStartup, { once: true });
+setTimeout(() => { document.querySelector('#japanese').hidden = true; document.querySelector('#english').hidden = false; document.querySelector('#banner').hidden = false; document.querySelector('#screen').classList.add('en-warning-screen'); document.querySelector('#screen').lang = 'en'; }, 5000);
+document.querySelector('#skip').addEventListener('click', () => { sound.pause(); parent.postMessage('hisense-intro-complete', location.origin); });
+document.querySelector('#skip').focus();
+</script></body></html>
